@@ -101,8 +101,10 @@ jobs:
         ports: ['5432:5432']
         options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-retries 20
       rabbitmq:
-        image: rabbitmq:4.4-alpine
-        ports: ['5672:5672']
+        # The management image, because the notification tests clean up their queues
+        # through its HTTP API on 15672.
+        image: rabbitmq:4.4-management-alpine
+        ports: ['5672:5672', '15672:15672']
         options: --health-cmd "rabbitmq-diagnostics -q ping" --health-interval 10s --health-retries 20
       redis:
         image: redis:8.12-alpine
@@ -154,7 +156,7 @@ jobs:
         working-directory: services/delivery
     steps:
       - uses: actions/checkout@v7
-      - uses: astral-sh/setup-uv@v10
+      - uses: astral-sh/setup-uv@v10.4.2
         with:
           enable-cache: true
       - run: uv sync --frozen
