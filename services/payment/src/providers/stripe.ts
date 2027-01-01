@@ -30,7 +30,9 @@ export class StripeProvider implements PaymentProvider {
         // Stripe expects lower-case ISO codes. EUR is a normal two-decimal currency
         // at Stripe, so the amount in cents is passed through unchanged.
         currency: input.currency.toLowerCase(),
-        automatic_payment_methods: { enabled: true },
+        // Dashly takes cards only. Automatic methods would add whatever the Stripe
+        // account has turned on, such as Bancontact or MB WAY, which Kosovo has no use for.
+        allowed_payment_method_types: ['card'],
         description: `Dashly order ${input.orderId}`,
         metadata: { orderId: input.orderId, customerId: input.customerId },
       },
