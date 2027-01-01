@@ -1,0 +1,29 @@
+# Scales the order service between 2 and 6 pods on CPU. The saga is safe to run
+# on many replicas: consumers share one queue, and the timers and outbox relay
+# lock rows with FOR UPDATE SKIP LOCKED. Needs metrics-server in the cluster.
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: order
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: order
+  minReplicas: 2
+  maxReplicas: 6
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: { type: Utilization, averageUtilization: 70 }
+---
+# Keeps at least one order pod running during node drains and rollouts.
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: order
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels: { app.kubernetes.io/name: order }

@@ -1,0 +1,49 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dashly.dev/events/delivery.assignment_requested.v1.json",
+  "title": "DeliveryAssignmentRequestedV1",
+  "x-kind": "command",
+  "x-producer": "order",
+  "x-consumers": ["delivery"],
+  "type": "object",
+  "required": [
+    "orderId",
+    "customerId",
+    "restaurantId",
+    "restaurantName",
+    "pickup",
+    "dropoff",
+    "readyBy"
+  ],
+  "properties": {
+    "orderId": {
+      "$ref": "../common.json#/$defs/Uuid"
+    },
+    "customerId": {
+      "$ref": "../common.json#/$defs/Uuid"
+    },
+    "restaurantId": {
+      "$ref": "../common.json#/$defs/Uuid"
+    },
+    "restaurantName": {
+      "type": "string"
+    },
+    "pickup": {
+      "$ref": "../common.json#/$defs/Address"
+    },
+    "dropoff": {
+      "$ref": "../common.json#/$defs/Address"
+    },
+    "readyBy": {
+      "$ref": "../common.json#/$defs/Timestamp",
+      "description": "When the restaurant expects the food to be ready."
+    },
+    "orderTotal": {
+      "$ref": "../common.json#/$defs/MinorAmount"
+    },
+    "currency": {
+      "$ref": "../common.json#/$defs/Currency"
+    }
+  },
+  "description": "The restaurant accepted the order: find a courier for it."
+}

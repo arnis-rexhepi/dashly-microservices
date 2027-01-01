@@ -1,0 +1,214 @@
+# Lint, type-check, test and build every service on each push and pull request.
+# Jobs only run for the parts of the repo that changed; a change to the shared
+# contracts, kits or seed data runs everything that depends on them.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  TEST_DATABASE_URL: postgres://postgres:postgres@localhost:5432/postgres?sslmode=disable
+  RABBITMQ_URL: amqp://guest:guest@localhost:5672
+  REDIS_URL: redis://localhost:6379
+
+jobs:
+  changes:
+    name: Detect changes
+    runs-on: ubuntu-latest
+    outputs:
+      node: ${{ steps.filter.outputs.node }}
+      go: ${{ steps.filter.outputs.go }}
+      python: ${{ steps.filter.outputs.python }}
+      web: ${{ steps.filter.outputs.web }}
+      e2e: ${{ steps.filter.outputs.e2e }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dorny/paths-filter@v4
+        id: filter
+        with:
+          filters: |
+            shared: &shared
+              - 'packages/contracts/**'
+              - 'seed/**'
+              - '.github/workflows/ci.yml'
+              - '.github/actions/**'
+            node:
+              - *shared
+              - 'packages/node-kit/**'
+              - 'packages/tsconfig/**'
+              - 'packages/eslint-config/**'
+              - 'services/gateway/**'
+              - 'services/restaurant/**'
+              - 'services/payment/**'
+              - 'services/notification/**'
+              - 'tests/e2e/**'
+              - 'package.json'
+              - 'pnpm-lock.yaml'
+              - 'pnpm-workspace.yaml'
+            go:
+              - *shared
+              - 'packages/go-kit/**'
+              - 'services/auth/**'
+              - 'services/order/**'
+              - 'go.work'
+              - 'go.work.sum'
+            python:
+              - *shared
+              - 'services/delivery/**'
+            web:
+              - 'apps/web/**'
+              - 'pnpm-lock.yaml'
+            # Anything that goes into an image or changes how the stack starts.
+            e2e:
+              - *shared
+              - 'apps/**'
+              - 'services/**'
+              - 'packages/**'
+              - 'tests/e2e/**'
+              - 'infra/docker/**'
+              - 'infra/env/**'
+              - 'infra/postgres/**'
+              - 'infra/rabbitmq/**'
+              - 'infra/otel-collector/**'
+              - 'docker-compose.yml'
+              - '.dockerignore'
+              - 'go.work'
+              - 'go.work.sum'
+              - 'package.json'
+              - 'pnpm-lock.yaml'
+              - 'pnpm-workspace.yaml'
+
+  node:
+    name: Node services
+    needs: changes
+    if: needs.changes.outputs.node == 'true' || needs.changes.outputs.web == 'true'
+    runs-on: ubuntu-latest
+    # The same throwaway Postgres, RabbitMQ and Redis for every job with
+    # integration tests; the Go and Python jobs reuse this block.
+    services: &test-services
+      postgres:
+        image: postgres:19
+        env: { POSTGRES_PASSWORD: postgres }
+        ports: ['5432:5432']
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-retries 20
+      rabbitmq:
+        image: rabbitmq:4.4-alpine
+        ports: ['5672:5672']
+        options: --health-cmd "rabbitmq-diagnostics -q ping" --health-interval 10s --health-retries 20
+      redis:
+        image: redis:8.12-alpine
+        ports: ['6379:6379']
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-node
+      - name: Generated event types are up to date
+        run: pnpm contracts:generate && git diff --exit-code packages/contracts/src/generated asyncapi.yaml
+      - run: pnpm format:check
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+
+  go:
+    name: Go services
+    needs: changes
+    if: needs.changes.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    services: *test-services
+    strategy:
+      fail-fast: false
+      matrix:
+        module: [packages/contracts, packages/go-kit, services/auth, services/order]
+    defaults:
+      run:
+        working-directory: ${{ matrix.module }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: go.work
+          cache-dependency-path: '**/go.sum'
+      - name: gofmt
+        run: test -z "$(gofmt -l .)" || (gofmt -l . && exit 1)
+      - run: go vet ./...
+      - run: go test -race ./...
+      - run: go build ./...
+
+  python:
+    name: Delivery service (Python)
+    needs: changes
+    if: needs.changes.outputs.python == 'true'
+    runs-on: ubuntu-latest
+    services: *test-services
+    defaults:
+      run:
+        working-directory: services/delivery
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+        with:
+          enable-cache: true
+      - run: uv sync --frozen
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy
+      - run: uv run pytest
+
+  e2e:
+    name: Docker images and end-to-end order flow
+    needs: [changes, node, go, python]
+    # Run when something that ends up in an image changed, and the jobs it depends
+    # on passed or were skipped because nothing of theirs changed.
+    if: ${{ !failure() && !cancelled() && needs.changes.outputs.e2e == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-node
+      - run: cp .env.example .env
+      - uses: docker/setup-buildx-action@v4
+      # Builds every image in docker-compose.yml once, with a GitHub Actions cache
+      # per image, and loads them into Docker under the names Compose expects.
+      - name: Build the images
+        uses: docker/bake-action@v7
+        with:
+          source: .
+          files: docker-compose.yml
+          load: true
+          set: |
+            *.args.VERSION=${{ github.sha }}
+            web.cache-from=type=gha,scope=web
+            web.cache-to=type=gha,mode=max,scope=web
+            gateway.cache-from=type=gha,scope=gateway
+            gateway.cache-to=type=gha,mode=max,scope=gateway
+            auth.cache-from=type=gha,scope=auth
+            auth.cache-to=type=gha,mode=max,scope=auth
+            restaurant.cache-from=type=gha,scope=restaurant
+            restaurant.cache-to=type=gha,mode=max,scope=restaurant
+            order.cache-from=type=gha,scope=order
+            order.cache-to=type=gha,mode=max,scope=order
+            payment.cache-from=type=gha,scope=payment
+            payment.cache-to=type=gha,mode=max,scope=payment
+            delivery.cache-from=type=gha,scope=delivery
+            delivery.cache-to=type=gha,mode=max,scope=delivery
+            courier-simulator.cache-from=type=gha,scope=delivery
+            notification.cache-from=type=gha,scope=notification
+            notification.cache-to=type=gha,mode=max,scope=notification
+      # No --build: Compose starts the images built above.
+      - name: Start the platform
+        run: docker compose up -d --wait --wait-timeout 600
+      - run: pnpm test:e2e
+      - name: Service logs
+        if: failure()
+        run: docker compose logs --no-color --tail=200
+      - if: always()
+        run: docker compose down -v

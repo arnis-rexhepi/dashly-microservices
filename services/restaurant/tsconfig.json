@@ -1,0 +1,9 @@
+{
+  "extends": "@dashly/tsconfig/nestjs.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "dist",
+    "strictPropertyInitialization": false
+  },
+  "include": ["src", "test", "vitest.config.ts", "drizzle.config.ts"]
+}

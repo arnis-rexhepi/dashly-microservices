@@ -1,0 +1,44 @@
+# Bot couriers that log in through the gateway and drive around Prishtina.
+# Demo only, so it lives in the local overlay and not in the base.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: courier-simulator
+  labels:
+    {
+      app.kubernetes.io/name: courier-simulator,
+      app.kubernetes.io/part-of: dashly,
+      dashly/tier: service,
+    }
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app.kubernetes.io/name: courier-simulator }
+  template:
+    metadata:
+      labels:
+        {
+          app.kubernetes.io/name: courier-simulator,
+          app.kubernetes.io/part-of: dashly,
+          dashly/tier: service,
+        }
+    spec:
+      securityContext: { runAsNonRoot: true, seccompProfile: { type: RuntimeDefault } }
+      containers:
+        - name: simulator
+          image: dashly/delivery
+          imagePullPolicy: IfNotPresent
+          command: [python, -m, delivery.simulator]
+          # GATEWAY_URL, SIMULATOR_COURIERS and LOG_LEVEL, from infra/env/courier-simulator.env.
+          envFrom:
+            - configMapRef: { name: courier-simulator-config }
+          env:
+            - name: DEMO_USER_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: dashly-secrets, key: DEMO_USER_PASSWORD }
+          resources:
+            requests: { cpu: 20m, memory: 64Mi }
+            limits: { cpu: 200m, memory: 192Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities: { drop: [ALL] }

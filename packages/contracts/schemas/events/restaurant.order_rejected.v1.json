@@ -1,0 +1,24 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dashly.dev/events/restaurant.order_rejected.v1.json",
+  "title": "RestaurantOrderRejectedV1",
+  "x-kind": "event",
+  "x-producer": "restaurant",
+  "x-consumers": ["order", "notification"],
+  "type": "object",
+  "required": ["orderId", "restaurantId", "reason"],
+  "properties": {
+    "orderId": {
+      "$ref": "../common.json#/$defs/Uuid"
+    },
+    "restaurantId": {
+      "$ref": "../common.json#/$defs/Uuid"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 300
+    }
+  },
+  "description": "The restaurant declined the order."
+}

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dashly.dev/events/delivery.no_courier_found.v1.json",
+  "title": "DeliveryNoCourierFoundV1",
+  "x-kind": "event",
+  "x-producer": "delivery",
+  "x-consumers": ["order", "notification"],
+  "type": "object",
+  "required": ["deliveryId", "orderId", "attempts"],
+  "properties": {
+    "deliveryId": {
+      "$ref": "../common.json#/$defs/Uuid"
+    },
+    "orderId": {
+      "$ref": "../common.json#/$defs/Uuid"
+    },
+    "attempts": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "description": "No courier took the delivery in time. Triggers a refund."
+}

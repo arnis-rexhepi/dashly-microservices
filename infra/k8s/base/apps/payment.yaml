@@ -1,0 +1,95 @@
+# Payments and refunds (Stripe test mode or the built-in fake provider).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payment
+  labels:
+    app.kubernetes.io/name: payment
+    app.kubernetes.io/part-of: dashly
+    dashly/tier: service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: payment
+  template:
+    metadata:
+      # Prometheus finds the pods through the Kubernetes API (see prometheus.k8s.yml).
+      annotations:
+        prometheus.io/scrape: 'true'
+        prometheus.io/port: '8084'
+      labels:
+        app.kubernetes.io/name: payment
+        app.kubernetes.io/part-of: dashly
+        dashly/tier: service
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: { type: RuntimeDefault }
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: payment
+          image: dashly/payment
+          imagePullPolicy: IfNotPresent
+          ports:
+            - { name: http, containerPort: 8084 }
+          envFrom:
+            - configMapRef: { name: dashly-config }
+          env:
+            - name: PORT
+              value: '8084'
+            - name: OTEL_SERVICE_NAME
+              value: payment
+            # Only passwords are secrets; the URLs are built from them here.
+            - name: RABBITMQ_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: dashly-secrets, key: RABBITMQ_PASSWORD }
+            - name: RABBITMQ_URL
+              value: amqp://dashly:$(RABBITMQ_PASSWORD)@rabbitmq:5672
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: dashly-postgres, key: PAYMENT_DB_PASSWORD }
+            - name: DATABASE_URL
+              value: postgres://payment:$(DB_PASSWORD)@postgres:5432/payment
+            - name: STRIPE_SECRET_KEY
+              valueFrom:
+                secretKeyRef: { name: dashly-secrets, key: STRIPE_SECRET_KEY }
+            - name: STRIPE_PUBLISHABLE_KEY
+              valueFrom:
+                secretKeyRef: { name: dashly-secrets, key: STRIPE_PUBLISHABLE_KEY }
+            - name: STRIPE_WEBHOOK_SECRET
+              valueFrom:
+                secretKeyRef: { name: dashly-secrets, key: STRIPE_WEBHOOK_SECRET }
+          startupProbe:
+            httpGet: { path: /health/live, port: http }
+            periodSeconds: 5
+            failureThreshold: 30
+          readinessProbe:
+            httpGet: { path: /health/ready, port: http }
+            periodSeconds: 10
+            failureThreshold: 3
+          livenessProbe:
+            httpGet: { path: /health/live, port: http }
+            periodSeconds: 20
+            failureThreshold: 3
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { cpu: 500m, memory: 384Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false
+            capabilities: { drop: [ALL] }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: payment
+  labels:
+    app.kubernetes.io/name: payment
+    app.kubernetes.io/part-of: dashly
+    dashly/tier: service
+spec:
+  selector:
+    app.kubernetes.io/name: payment
+  ports:
+    - { name: http, port: 8084, targetPort: http }

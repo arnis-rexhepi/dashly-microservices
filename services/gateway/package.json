@@ -1,0 +1,40 @@
+{
+  "name": "@dashly/gateway",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API gateway: single entry point, JWT checks, routing, rate limits and admin aggregation",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --import ./src/instrumentation.ts src/main.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node --import ./dist/instrumentation.js dist/main.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@dashly/contracts": "workspace:*",
+    "@dashly/node-kit": "workspace:*",
+    "@fastify/cors": "^11.4.3",
+    "@fastify/helmet": "^13.2.1",
+    "@fastify/http-proxy": "^11.7.2",
+    "@fastify/rate-limit": "^11.3.1",
+    "@fastify/swagger": "^9.10.0",
+    "@fastify/swagger-ui": "^6.1.5",
+    "amqplib": "catalog:",
+    "fastify": "catalog:",
+    "ioredis": "^6.2.0",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@dashly/eslint-config": "workspace:*",
+    "@dashly/tsconfig": "workspace:*",
+    "@types/node": "catalog:",
+    "@vitest/coverage-v8": "catalog:",
+    "eslint": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

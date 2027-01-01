@@ -1,0 +1,118 @@
+# Restaurants, menus, search and the kitchen order board.
+#
+# Uploaded photos live on a disk volume, which only one pod can use. To run more
+# than one replica, move them to shared object storage (S3-compatible) by adding
+# a cloud implementation of the service's MediaStorage interface.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: restaurant-media
+  labels:
+    app.kubernetes.io/name: restaurant
+    app.kubernetes.io/part-of: dashly
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: { requests: { storage: 2Gi } }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: restaurant
+  labels:
+    app.kubernetes.io/name: restaurant
+    app.kubernetes.io/part-of: dashly
+    dashly/tier: service
+spec:
+  replicas: 1
+  # Stop the old pod before starting the new one, so they never fight over the photo volume.
+  strategy: { type: Recreate }
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: restaurant
+  template:
+    metadata:
+      # Prometheus finds the pods through the Kubernetes API (see prometheus.k8s.yml).
+      annotations:
+        prometheus.io/scrape: 'true'
+        prometheus.io/port: '8082'
+      labels:
+        app.kubernetes.io/name: restaurant
+        app.kubernetes.io/part-of: dashly
+        dashly/tier: service
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        # Makes the photo volume writable by the app user (uid 1000).
+        fsGroup: 1000
+        seccompProfile: { type: RuntimeDefault }
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: restaurant
+          image: dashly/restaurant
+          imagePullPolicy: IfNotPresent
+          ports:
+            - { name: http, containerPort: 8082 }
+          envFrom:
+            - configMapRef: { name: dashly-config }
+          env:
+            - name: INTERNAL_SERVICE_TOKEN
+              valueFrom:
+                secretKeyRef: { name: dashly-secrets, key: INTERNAL_SERVICE_TOKEN }
+            - name: PORT
+              value: '8082'
+            - name: OTEL_SERVICE_NAME
+              value: restaurant
+            # Only passwords are secrets; the URLs are built from them here.
+            - name: RABBITMQ_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: dashly-secrets, key: RABBITMQ_PASSWORD }
+            - name: RABBITMQ_URL
+              value: amqp://dashly:$(RABBITMQ_PASSWORD)@rabbitmq:5672
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: dashly-postgres, key: RESTAURANT_DB_PASSWORD }
+            - name: DATABASE_URL
+              value: postgres://restaurant:$(DB_PASSWORD)@postgres:5432/restaurant
+            - name: REDIS_URL
+              value: redis://redis:6379/1
+            - name: MEDIA_DIR
+              value: /app/media
+          volumeMounts:
+            - { name: media, mountPath: /app/media }
+          startupProbe:
+            httpGet: { path: /health/live, port: http }
+            periodSeconds: 5
+            failureThreshold: 30
+          readinessProbe:
+            httpGet: { path: /health/ready, port: http }
+            periodSeconds: 10
+            failureThreshold: 3
+          livenessProbe:
+            httpGet: { path: /health/live, port: http }
+            periodSeconds: 20
+            failureThreshold: 3
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            # Extra headroom for photo uploads: decoding a large photo takes around 160 MB.
+            limits: { cpu: 500m, memory: 512Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false
+            capabilities: { drop: [ALL] }
+      volumes:
+        - name: media
+          persistentVolumeClaim: { claimName: restaurant-media }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: restaurant
+  labels:
+    app.kubernetes.io/name: restaurant
+    app.kubernetes.io/part-of: dashly
+    dashly/tier: service
+spec:
+  selector:
+    app.kubernetes.io/name: restaurant
+  ports:
+    - { name: http, port: 8082, targetPort: http }

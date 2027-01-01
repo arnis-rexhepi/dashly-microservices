@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dashly.dev/events/payment.refund_requested.v1.json",
+  "title": "PaymentRefundRequestedV1",
+  "x-kind": "command",
+  "x-producer": "order",
+  "x-consumers": ["payment"],
+  "type": "object",
+  "required": ["orderId", "reason"],
+  "properties": {
+    "orderId": {
+      "$ref": "../common.json#/$defs/Uuid"
+    },
+    "reason": {
+      "$ref": "../common.json#/$defs/CancellationReason"
+    }
+  },
+  "description": "Saga compensation: return the money for this order."
+}

@@ -1,0 +1,55 @@
+{
+  "name": "@dashly/restaurant",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Restaurant and menu service: restaurants, menus, opening hours, search and the restaurant order board",
+  "type": "module",
+  "files": [
+    "dist",
+    "drizzle",
+    "seed"
+  ],
+  "scripts": {
+    "dev": "tsc -p tsconfig.build.json && (tsc -p tsconfig.build.json --watch --preserveWatchOutput & node --watch-path=./dist --import ./dist/instrumentation.js dist/main.js)",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node --import ./dist/instrumentation.js dist/main.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "db:generate": "drizzle-kit generate",
+    "seed:sync": "node scripts/sync-seed.mjs"
+  },
+  "dependencies": {
+    "@dashly/contracts": "workspace:*",
+    "@dashly/node-kit": "workspace:*",
+    "@nestjs/common": "^12.7.4",
+    "@nestjs/core": "^12.7.4",
+    "@nestjs/platform-fastify": "^12.7.4",
+    "@nestjs/swagger": "^12.1.3",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
+    "drizzle-orm": "catalog:",
+    "fastify": "catalog:",
+    "ioredis": "^6.2.0",
+    "pg": "catalog:",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "sharp": "^0.35.6",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@dashly/eslint-config": "workspace:*",
+    "@dashly/tsconfig": "workspace:*",
+    "@nestjs/testing": "^12.7.4",
+    "@swc/core": "^1.16.32",
+    "@types/node": "catalog:",
+    "@types/pg": "catalog:",
+    "@vitest/coverage-v8": "catalog:",
+    "drizzle-kit": "catalog:",
+    "eslint": "catalog:",
+    "typescript": "catalog:",
+    "unplugin-swc": "^2.0.0",
+    "vitest": "catalog:"
+  }
+}

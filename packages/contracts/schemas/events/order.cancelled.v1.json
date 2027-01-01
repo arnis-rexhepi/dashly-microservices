@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dashly.dev/events/order.cancelled.v1.json",
+  "title": "OrderCancelledV1",
+  "x-kind": "event",
+  "x-producer": "order",
+  "x-consumers": ["payment", "restaurant", "delivery", "notification"],
+  "type": "object",
+  "required": ["orderId", "customerId", "restaurantId", "reason", "refundRequired"],
+  "properties": {
+    "orderId": {
+      "$ref": "../common.json#/$defs/Uuid"
+    },
+    "customerId": {
+      "$ref": "../common.json#/$defs/Uuid"
+    },
+    "restaurantId": {
+      "$ref": "../common.json#/$defs/Uuid"
+    },
+    "reason": {
+      "$ref": "../common.json#/$defs/CancellationReason"
+    },
+    "refundRequired": {
+      "type": "boolean",
+      "description": "True when money was already taken and will be returned."
+    }
+  },
+  "description": "The order was cancelled. Every service drops its work for it."
+}

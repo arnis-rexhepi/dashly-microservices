@@ -1,0 +1,14 @@
+# Shared by every job that needs Node: pnpm, the Node version from .nvmrc with
+# the pnpm store cached, and the workspace dependencies.
+name: Set up Node and pnpm
+description: Install pnpm, Node from .nvmrc and the locked dependencies.
+runs:
+  using: composite
+  steps:
+    - uses: pnpm/action-setup@v6
+    - uses: actions/setup-node@v7
+      with:
+        node-version-file: .nvmrc
+        cache: pnpm
+    - run: pnpm install --frozen-lockfile
+      shell: bash

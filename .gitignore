@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# Build output
+dist/
+.next/
+out/
+bin/
+coverage/
+.turbo/
+*.tsbuildinfo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Photos uploaded while running the restaurant service locally
+services/restaurant/media/
+
+# Secrets: only the *.example files are committed
+.env
+.env.*
+!.env.example
+infra/k8s/overlays/*/secrets.env
+infra/k8s/overlays/*/postgres.env
+
+# OS and editors
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Notes for AI coding tools that `next dev` writes on every start
+apps/web/AGENTS.md
+
+# Local instructions and settings for the AI assistant used to build the project
+CLAUDE.md
+.claude/

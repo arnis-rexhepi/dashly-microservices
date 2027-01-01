@@ -1,0 +1,13 @@
+{
+  "id": "00000000-0000-4000-8000-000000000016",
+  "type": "delivery.no_courier_found",
+  "version": 1,
+  "source": "delivery",
+  "occurredAt": "2026-12-21T12:00:00.000Z",
+  "correlationId": "0f8fad5b-d9cb-469f-a165-70867728950e",
+  "data": {
+    "deliveryId": "886313e1-3b8a-4372-9b90-0c9aee199e5d",
+    "orderId": "0f8fad5b-d9cb-469f-a165-70867728950e",
+    "attempts": 5
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "name": "@dashly/notification",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Notification service: live updates over WebSockets and transactional emails",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --import ./src/instrumentation.ts src/main.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node --import ./dist/instrumentation.js dist/main.js",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "db:generate": "drizzle-kit generate"
+  },
+  "dependencies": {
+    "@dashly/contracts": "workspace:*",
+    "@dashly/node-kit": "workspace:*",
+    "@fastify/swagger": "^9.10.0",
+    "@fastify/websocket": "^11.3.8",
+    "drizzle-orm": "catalog:",
+    "fastify": "catalog:",
+    "fastify-type-provider-zod": "^7.0.0",
+    "nodemailer": "^10.6.10",
+    "openapi-types": "^12.1.3",
+    "pg": "catalog:",
+    "resend": "^6.50.1",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@dashly/eslint-config": "workspace:*",
+    "@dashly/tsconfig": "workspace:*",
+    "@types/node": "catalog:",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "catalog:",
+    "@types/ws": "^8.18.2",
+    "@vitest/coverage-v8": "catalog:",
+    "drizzle-kit": "catalog:",
+    "eslint": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:",
+    "ws": "^8.23.4"
+  },
+  "files": [
+    "dist",
+    "drizzle"
+  ]
+}

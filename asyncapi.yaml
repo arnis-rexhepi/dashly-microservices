@@ -1,0 +1,1302 @@
+# Generated from packages/contracts/schemas by `pnpm contracts:generate`. Do not edit by hand.
+
+asyncapi: 3.0.0
+info:
+  title: Dashly events
+  version: 1.0.0
+  description: Every message the Dashly services exchange over RabbitMQ. Generated from the JSON Schemas in
+    packages/contracts; regenerate instead of editing by hand. See docs/architecture.md for retries,
+    dead-letter queues and the outbox.
+defaultContentType: application/json
+servers:
+  local:
+    host: localhost:5672
+    protocol: amqp
+    description: RabbitMQ from docker compose
+channels:
+  DeliveryAssignmentRequestedV1:
+    address: delivery.assignment_requested.v1
+    description: "Routing key `delivery.assignment_requested.v1` on the `dashly.events` topic exchange. Consumed
+      by: delivery."
+    messages:
+      DeliveryAssignmentRequestedV1:
+        $ref: "#/components/messages/DeliveryAssignmentRequestedV1"
+    bindings:
+      amqp:
+        is: routingKey
+        exchange:
+          name: dashly.events
+          type: topic
+          durable: true
+          autoDelete: false
+          vhost: /
+        bindingVersion: 0.3.0
+  DeliveryCourierAssignedV1:
+    address: delivery.courier_assigned.v1
+    description: "Routing key `delivery.courier_assigned.v1` on the `dashly.events` topic exchange. Consumed by:
+      order, restaurant, notification."
+    messages:
+      DeliveryCourierAssignedV1:
+        $ref: "#/components/messages/DeliveryCourierAssignedV1"
+    bindings:
+      amqp:
+        is: routingKey
+        exchange:
+          name: dashly.events
+          type: topic
+          durable: true
+          autoDelete: false
+          vhost: /
+        bindingVersion: 0.3.0
+  DeliveryCourierOfferedV1:
+    address: delivery.courier_offered.v1
+    description: "Routing key `delivery.courier_offered.v1` on the `dashly.events` topic exchange. Consumed by:
+      notification."
+    messages:
+      DeliveryCourierOfferedV1:
+        $ref: "#/components/messages/DeliveryCourierOfferedV1"
+    bindings:
+      amqp:
+        is: routingKey
+        exchange:
+          name: dashly.events
+          type: topic
+          durable: true
+          autoDelete: false
+          vhost: /
+        bindingVersion: 0.3.0
+  DeliveryDeliveredV1:
+    address: delivery.delivered.v1
+    description: "Routing key `delivery.delivered.v1` on the `dashly.events` topic exchange. Consumed by: order,
+      restaurant, notification."
+    messages:
+      DeliveryDeliveredV1:
+        $ref: "#/components/messages/DeliveryDeliveredV1"
+    bindings:
+      amqp:
+        is: routingKey
+        exchange:
+          name: dashly.events
+          type: topic
+          durable: true
+          autoDelete: false
+          vhost: /
+        bindingVersion: 0.3.0
+  DeliveryLocationUpdatedV1:
+    address: delivery.location_updated.v1
+    description: "Routing key `delivery.location_updated.v1` on the `dashly.events` topic exchange. Consumed by:
+      notification."
+    messages:
+      DeliveryLocationUpdatedV1:
+        $ref: "#/components/messages/DeliveryLocationUpdatedV1"
+    bindings:
+      amqp:
+        is: routingKey
+        exchange:
+          name: dashly.events
+          type: topic
+          durable: true
+          autoDelete: false
+          vhost: /
+        bindingVersion: 0.3.0
+  DeliveryNoCourierFoundV1:
+    address: delivery.no_courier_found.v1
+    description: "Routing key `delivery.no_courier_found.v1` on the `dashly.events` topic exchange. Consumed by:
+      order, notification."
+    messages:
+      DeliveryNoCourierFoundV1:
+        $ref: "#/components/messages/DeliveryNoCourierFoundV1"
+    bindings:
+      amqp:
+        is: routingKey
+        exchange:
+          name: dashly.events
+          type: topic
+          durable: true
+          autoDelete: false
+          vhost: /
+        bindingVersion: 0.3.0
+  DeliveryPickedUpV1:
+    address: delivery.picked_up.v1
+    description: "Routing key `delivery.picked_up.v1` on the `dashly.events` topic exchange. Consumed by: order,
+      restaurant, notification."
+    messages:
+      DeliveryPickedUpV1:
+        $ref: "#/components/messages/DeliveryPickedUpV1"
+    bindings:
+      amqp:
+        is: routingKey
+        exchange:
+          name: dashly.events
+          type: topic
+          durable: true
+          autoDelete: false
+          vhost: /
+        bindingVersion: 0.3.0
+  OrderCancelledV1:
+    address: order.cancelled.v1
+    description: "Routing key `order.cancelled.v1` on the `dashly.events` topic exchange. Consumed by: payment,
+      restaurant, delivery, notification."
+    messages:
+      OrderCancelledV1:
+        $ref: "#/components/messages/OrderCancelledV1"
+    bindings:
+      amqp:
+        is: routingKey
+        exchange:
+          name: dashly.events
+          type: topic
+          durable: true
+          autoDelete: false
+          vhost: /
+        bindingVersion: 0.3.0
+  OrderCreatedV1:
+    address: order.created.v1
+    description: "Routing key `order.created.v1` on the `dashly.events` topic exchange. Consumed by: payment,
+      notification."
+    messages:
+      OrderCreatedV1:
+        $ref: "#/components/messages/OrderCreatedV1"
+    bindings:
+      amqp:
+        is: routingKey
+        exchange:
+          name: dashly.events
+          type: topic
+          durable: true
+          autoDelete: false
+          vhost: /
+        bindingVersion: 0.3.0
+  OrderPaidV1:
+    address: order.paid.v1
+    description: "Routing key `order.paid.v1` on the `dashly.events` topic exchange. Consumed by: restaurant,
+      notification."
+    messages:
+      OrderPaidV1:
+        $ref: "#/components/messages/OrderPaidV1"
+    bindings:
+      amqp:
+        is: routingKey
+        exchange:
+          name: dashly.events
+          type: topic
+          durable: true
+          autoDelete: false
+          vhost: /
+        bindingVersion: 0.3.0
+  OrderStatusChangedV1:
+    address: order.status_changed.v1
+    description: "Routing key `order.status_changed.v1` on the `dashly.events` topic exchange. Consumed by: notification."
+    messages:
+      OrderStatusChangedV1:
+        $ref: "#/components/messages/OrderStatusChangedV1"
+    bindings:
+      amqp:
+        is: routingKey
+        exchange:
+          name: dashly.events
+          type: topic
+          durable: true
+          autoDelete: false
+          vhost: /
+        bindingVersion: 0.3.0
+  PaymentRefundRequestedV1:
+    address: payment.refund_requested.v1
+    description: "Routing key `payment.refund_requested.v1` on the `dashly.events` topic exchange. Consumed by: payment."
+    messages:
+      PaymentRefundRequestedV1:
+        $ref: "#/components/messages/PaymentRefundRequestedV1"
+    bindings:
+      amqp:
+        is: routingKey
+        exchange:
+          name: dashly.events
+          type: topic
+          durable: true
+          autoDelete: false
+          vhost: /
+        bindingVersion: 0.3.0
+  PaymentRefundedV1:
+    address: payment.refunded.v1
+    description: "Routing key `payment.refunded.v1` on the `dashly.events` topic exchange. Consumed by: order,
+      notification."
+    messages:
+      PaymentRefundedV1:
+        $ref: "#/components/messages/PaymentRefundedV1"
+    bindings:
+      amqp:
+        is: routingKey
+        exchange:
+          name: dashly.events
+          type: topic
+          durable: true
+          autoDelete: false
+          vhost: /
+        bindingVersion: 0.3.0
+  PaymentSucceededV1:
+    address: payment.succeeded.v1
+    description: "Routing key `payment.succeeded.v1` on the `dashly.events` topic exchange. Consumed by: order,
+      notification."
+    messages:
+      PaymentSucceededV1:
+        $ref: "#/components/messages/PaymentSucceededV1"
+    bindings:
+      amqp:
+        is: routingKey
+        exchange:
+          name: dashly.events
+          type: topic
+          durable: true
+          autoDelete: false
+          vhost: /
+        bindingVersion: 0.3.0
+  RestaurantCreatedV1:
+    address: restaurant.created.v1
+    description: "Routing key `restaurant.created.v1` on the `dashly.events` topic exchange. Consumed by: notification."
+    messages:
+      RestaurantCreatedV1:
+        $ref: "#/components/messages/RestaurantCreatedV1"
+    bindings:
+      amqp:
+        is: routingKey
+        exchange:
+          name: dashly.events
+          type: topic
+          durable: true
+          autoDelete: false
+          vhost: /
+        bindingVersion: 0.3.0
+  RestaurantOrderAcceptedV1:
+    address: restaurant.order_accepted.v1
+    description: "Routing key `restaurant.order_accepted.v1` on the `dashly.events` topic exchange. Consumed by:
+      order, notification."
+    messages:
+      RestaurantOrderAcceptedV1:
+        $ref: "#/components/messages/RestaurantOrderAcceptedV1"
+    bindings:
+      amqp:
+        is: routingKey
+        exchange:
+          name: dashly.events
+          type: topic
+          durable: true
+          autoDelete: false
+          vhost: /
+        bindingVersion: 0.3.0
+  RestaurantOrderReadyV1:
+    address: restaurant.order_ready.v1
+    description: "Routing key `restaurant.order_ready.v1` on the `dashly.events` topic exchange. Consumed by:
+      order, delivery, notification."
+    messages:
+      RestaurantOrderReadyV1:
+        $ref: "#/components/messages/RestaurantOrderReadyV1"
+    bindings:
+      amqp:
+        is: routingKey
+        exchange:
+          name: dashly.events
+          type: topic
+          durable: true
+          autoDelete: false
+          vhost: /
+        bindingVersion: 0.3.0
+  RestaurantOrderRejectedV1:
+    address: restaurant.order_rejected.v1
+    description: "Routing key `restaurant.order_rejected.v1` on the `dashly.events` topic exchange. Consumed by:
+      order, notification."
+    messages:
+      RestaurantOrderRejectedV1:
+        $ref: "#/components/messages/RestaurantOrderRejectedV1"
+    bindings:
+      amqp:
+        is: routingKey
+        exchange:
+          name: dashly.events
+          type: topic
+          durable: true
+          autoDelete: false
+          vhost: /
+        bindingVersion: 0.3.0
+  UserRegisteredV1:
+    address: user.registered.v1
+    description: "Routing key `user.registered.v1` on the `dashly.events` topic exchange. Consumed by: notification."
+    messages:
+      UserRegisteredV1:
+        $ref: "#/components/messages/UserRegisteredV1"
+    bindings:
+      amqp:
+        is: routingKey
+        exchange:
+          name: dashly.events
+          type: topic
+          durable: true
+          autoDelete: false
+          vhost: /
+        bindingVersion: 0.3.0
+operations:
+  orderSendsDeliveryAssignmentRequested:
+    action: send
+    summary: order publishes delivery.assignment_requested through its transactional outbox
+    channel: &a1
+      $ref: "#/channels/DeliveryAssignmentRequestedV1"
+    messages: &a2
+      - $ref: "#/channels/DeliveryAssignmentRequestedV1/messages/DeliveryAssignmentRequestedV1"
+  deliveryReceivesDeliveryAssignmentRequested:
+    action: receive
+    summary: delivery consumes delivery.assignment_requested from the queue `delivery.events`
+    channel: *a1
+    messages: *a2
+  deliverySendsDeliveryCourierAssigned:
+    action: send
+    summary: delivery publishes delivery.courier_assigned through its transactional outbox
+    channel: &a3
+      $ref: "#/channels/DeliveryCourierAssignedV1"
+    messages: &a4
+      - $ref: "#/channels/DeliveryCourierAssignedV1/messages/DeliveryCourierAssignedV1"
+  orderReceivesDeliveryCourierAssigned:
+    action: receive
+    summary: order consumes delivery.courier_assigned from the queue `order.events`
+    channel: *a3
+    messages: *a4
+  restaurantReceivesDeliveryCourierAssigned:
+    action: receive
+    summary: restaurant consumes delivery.courier_assigned from the queue `restaurant.events`
+    channel: *a3
+    messages: *a4
+  notificationReceivesDeliveryCourierAssigned:
+    action: receive
+    summary: notification consumes delivery.courier_assigned on its per-replica live queue, and on
+      `notification.events` when it updates a projection or sends an email
+    channel: *a3
+    messages: *a4
+  deliverySendsDeliveryCourierOffered:
+    action: send
+    summary: delivery publishes delivery.courier_offered through its transactional outbox
+    channel: &a5
+      $ref: "#/channels/DeliveryCourierOfferedV1"
+    messages: &a6
+      - $ref: "#/channels/DeliveryCourierOfferedV1/messages/DeliveryCourierOfferedV1"
+  notificationReceivesDeliveryCourierOffered:
+    action: receive
+    summary: notification consumes delivery.courier_offered on its per-replica live queue, and on
+      `notification.events` when it updates a projection or sends an email
+    channel: *a5
+    messages: *a6
+  deliverySendsDeliveryDelivered:
+    action: send
+    summary: delivery publishes delivery.delivered through its transactional outbox
+    channel: &a7
+      $ref: "#/channels/DeliveryDeliveredV1"
+    messages: &a8
+      - $ref: "#/channels/DeliveryDeliveredV1/messages/DeliveryDeliveredV1"
+  orderReceivesDeliveryDelivered:
+    action: receive
+    summary: order consumes delivery.delivered from the queue `order.events`
+    channel: *a7
+    messages: *a8
+  restaurantReceivesDeliveryDelivered:
+    action: receive
+    summary: restaurant consumes delivery.delivered from the queue `restaurant.events`
+    channel: *a7
+    messages: *a8
+  notificationReceivesDeliveryDelivered:
+    action: receive
+    summary: notification consumes delivery.delivered on its per-replica live queue, and on `notification.events`
+      when it updates a projection or sends an email
+    channel: *a7
+    messages: *a8
+  deliverySendsDeliveryLocationUpdated:
+    action: send
+    summary: delivery publishes delivery.location_updated (directly, without the outbox)
+    channel: &a9
+      $ref: "#/channels/DeliveryLocationUpdatedV1"
+    messages: &a10
+      - $ref: "#/channels/DeliveryLocationUpdatedV1/messages/DeliveryLocationUpdatedV1"
+  notificationReceivesDeliveryLocationUpdated:
+    action: receive
+    summary: notification consumes delivery.location_updated on its per-replica live queue, and on
+      `notification.events` when it updates a projection or sends an email
+    channel: *a9
+    messages: *a10
+  deliverySendsDeliveryNoCourierFound:
+    action: send
+    summary: delivery publishes delivery.no_courier_found through its transactional outbox
+    channel: &a11
+      $ref: "#/channels/DeliveryNoCourierFoundV1"
+    messages: &a12
+      - $ref: "#/channels/DeliveryNoCourierFoundV1/messages/DeliveryNoCourierFoundV1"
+  orderReceivesDeliveryNoCourierFound:
+    action: receive
+    summary: order consumes delivery.no_courier_found from the queue `order.events`
+    channel: *a11
+    messages: *a12
+  notificationReceivesDeliveryNoCourierFound:
+    action: receive
+    summary: notification consumes delivery.no_courier_found on its per-replica live queue, and on
+      `notification.events` when it updates a projection or sends an email
+    channel: *a11
+    messages: *a12
+  deliverySendsDeliveryPickedUp:
+    action: send
+    summary: delivery publishes delivery.picked_up through its transactional outbox
+    channel: &a13
+      $ref: "#/channels/DeliveryPickedUpV1"
+    messages: &a14
+      - $ref: "#/channels/DeliveryPickedUpV1/messages/DeliveryPickedUpV1"
+  orderReceivesDeliveryPickedUp:
+    action: receive
+    summary: order consumes delivery.picked_up from the queue `order.events`
+    channel: *a13
+    messages: *a14
+  restaurantReceivesDeliveryPickedUp:
+    action: receive
+    summary: restaurant consumes delivery.picked_up from the queue `restaurant.events`
+    channel: *a13
+    messages: *a14
+  notificationReceivesDeliveryPickedUp:
+    action: receive
+    summary: notification consumes delivery.picked_up on its per-replica live queue, and on `notification.events`
+      when it updates a projection or sends an email
+    channel: *a13
+    messages: *a14
+  orderSendsOrderCancelled:
+    action: send
+    summary: order publishes order.cancelled through its transactional outbox
+    channel: &a15
+      $ref: "#/channels/OrderCancelledV1"
+    messages: &a16
+      - $ref: "#/channels/OrderCancelledV1/messages/OrderCancelledV1"
+  paymentReceivesOrderCancelled:
+    action: receive
+    summary: payment consumes order.cancelled from the queue `payment.events`
+    channel: *a15
+    messages: *a16
+  restaurantReceivesOrderCancelled:
+    action: receive
+    summary: restaurant consumes order.cancelled from the queue `restaurant.events`
+    channel: *a15
+    messages: *a16
+  deliveryReceivesOrderCancelled:
+    action: receive
+    summary: delivery consumes order.cancelled from the queue `delivery.events`
+    channel: *a15
+    messages: *a16
+  notificationReceivesOrderCancelled:
+    action: receive
+    summary: notification consumes order.cancelled on its per-replica live queue, and on `notification.events`
+      when it updates a projection or sends an email
+    channel: *a15
+    messages: *a16
+  orderSendsOrderCreated:
+    action: send
+    summary: order publishes order.created through its transactional outbox
+    channel: &a17
+      $ref: "#/channels/OrderCreatedV1"
+    messages: &a18
+      - $ref: "#/channels/OrderCreatedV1/messages/OrderCreatedV1"
+  paymentReceivesOrderCreated:
+    action: receive
+    summary: payment consumes order.created from the queue `payment.events`
+    channel: *a17
+    messages: *a18
+  notificationReceivesOrderCreated:
+    action: receive
+    summary: notification consumes order.created on its per-replica live queue, and on `notification.events` when
+      it updates a projection or sends an email
+    channel: *a17
+    messages: *a18
+  orderSendsOrderPaid:
+    action: send
+    summary: order publishes order.paid through its transactional outbox
+    channel: &a19
+      $ref: "#/channels/OrderPaidV1"
+    messages: &a20
+      - $ref: "#/channels/OrderPaidV1/messages/OrderPaidV1"
+  restaurantReceivesOrderPaid:
+    action: receive
+    summary: restaurant consumes order.paid from the queue `restaurant.events`
+    channel: *a19
+    messages: *a20
+  notificationReceivesOrderPaid:
+    action: receive
+    summary: notification consumes order.paid on its per-replica live queue, and on `notification.events` when it
+      updates a projection or sends an email
+    channel: *a19
+    messages: *a20
+  orderSendsOrderStatusChanged:
+    action: send
+    summary: order publishes order.status_changed through its transactional outbox
+    channel: &a21
+      $ref: "#/channels/OrderStatusChangedV1"
+    messages: &a22
+      - $ref: "#/channels/OrderStatusChangedV1/messages/OrderStatusChangedV1"
+  notificationReceivesOrderStatusChanged:
+    action: receive
+    summary: notification consumes order.status_changed on its per-replica live queue, and on
+      `notification.events` when it updates a projection or sends an email
+    channel: *a21
+    messages: *a22
+  orderSendsPaymentRefundRequested:
+    action: send
+    summary: order publishes payment.refund_requested through its transactional outbox
+    channel: &a23
+      $ref: "#/channels/PaymentRefundRequestedV1"
+    messages: &a24
+      - $ref: "#/channels/PaymentRefundRequestedV1/messages/PaymentRefundRequestedV1"
+  paymentReceivesPaymentRefundRequested:
+    action: receive
+    summary: payment consumes payment.refund_requested from the queue `payment.events`
+    channel: *a23
+    messages: *a24
+  paymentSendsPaymentRefunded:
+    action: send
+    summary: payment publishes payment.refunded through its transactional outbox
+    channel: &a25
+      $ref: "#/channels/PaymentRefundedV1"
+    messages: &a26
+      - $ref: "#/channels/PaymentRefundedV1/messages/PaymentRefundedV1"
+  orderReceivesPaymentRefunded:
+    action: receive
+    summary: order consumes payment.refunded from the queue `order.events`
+    channel: *a25
+    messages: *a26
+  notificationReceivesPaymentRefunded:
+    action: receive
+    summary: notification consumes payment.refunded on its per-replica live queue, and on `notification.events`
+      when it updates a projection or sends an email
+    channel: *a25
+    messages: *a26
+  paymentSendsPaymentSucceeded:
+    action: send
+    summary: payment publishes payment.succeeded through its transactional outbox
+    channel: &a27
+      $ref: "#/channels/PaymentSucceededV1"
+    messages: &a28
+      - $ref: "#/channels/PaymentSucceededV1/messages/PaymentSucceededV1"
+  orderReceivesPaymentSucceeded:
+    action: receive
+    summary: order consumes payment.succeeded from the queue `order.events`
+    channel: *a27
+    messages: *a28
+  notificationReceivesPaymentSucceeded:
+    action: receive
+    summary: notification consumes payment.succeeded on its per-replica live queue, and on `notification.events`
+      when it updates a projection or sends an email
+    channel: *a27
+    messages: *a28
+  restaurantSendsRestaurantCreated:
+    action: send
+    summary: restaurant publishes restaurant.created through its transactional outbox
+    channel: &a29
+      $ref: "#/channels/RestaurantCreatedV1"
+    messages: &a30
+      - $ref: "#/channels/RestaurantCreatedV1/messages/RestaurantCreatedV1"
+  notificationReceivesRestaurantCreated:
+    action: receive
+    summary: notification consumes restaurant.created on its per-replica live queue, and on `notification.events`
+      when it updates a projection or sends an email
+    channel: *a29
+    messages: *a30
+  restaurantSendsRestaurantOrderAccepted:
+    action: send
+    summary: restaurant publishes restaurant.order_accepted through its transactional outbox
+    channel: &a31
+      $ref: "#/channels/RestaurantOrderAcceptedV1"
+    messages: &a32
+      - $ref: "#/channels/RestaurantOrderAcceptedV1/messages/RestaurantOrderAcceptedV1"
+  orderReceivesRestaurantOrderAccepted:
+    action: receive
+    summary: order consumes restaurant.order_accepted from the queue `order.events`
+    channel: *a31
+    messages: *a32
+  notificationReceivesRestaurantOrderAccepted:
+    action: receive
+    summary: notification consumes restaurant.order_accepted on its per-replica live queue, and on
+      `notification.events` when it updates a projection or sends an email
+    channel: *a31
+    messages: *a32
+  restaurantSendsRestaurantOrderReady:
+    action: send
+    summary: restaurant publishes restaurant.order_ready through its transactional outbox
+    channel: &a33
+      $ref: "#/channels/RestaurantOrderReadyV1"
+    messages: &a34
+      - $ref: "#/channels/RestaurantOrderReadyV1/messages/RestaurantOrderReadyV1"
+  orderReceivesRestaurantOrderReady:
+    action: receive
+    summary: order consumes restaurant.order_ready from the queue `order.events`
+    channel: *a33
+    messages: *a34
+  deliveryReceivesRestaurantOrderReady:
+    action: receive
+    summary: delivery consumes restaurant.order_ready from the queue `delivery.events`
+    channel: *a33
+    messages: *a34
+  notificationReceivesRestaurantOrderReady:
+    action: receive
+    summary: notification consumes restaurant.order_ready on its per-replica live queue, and on
+      `notification.events` when it updates a projection or sends an email
+    channel: *a33
+    messages: *a34
+  restaurantSendsRestaurantOrderRejected:
+    action: send
+    summary: restaurant publishes restaurant.order_rejected through its transactional outbox
+    channel: &a35
+      $ref: "#/channels/RestaurantOrderRejectedV1"
+    messages: &a36
+      - $ref: "#/channels/RestaurantOrderRejectedV1/messages/RestaurantOrderRejectedV1"
+  orderReceivesRestaurantOrderRejected:
+    action: receive
+    summary: order consumes restaurant.order_rejected from the queue `order.events`
+    channel: *a35
+    messages: *a36
+  notificationReceivesRestaurantOrderRejected:
+    action: receive
+    summary: notification consumes restaurant.order_rejected on its per-replica live queue, and on
+      `notification.events` when it updates a projection or sends an email
+    channel: *a35
+    messages: *a36
+  authSendsUserRegistered:
+    action: send
+    summary: auth publishes user.registered through its transactional outbox
+    channel: &a37
+      $ref: "#/channels/UserRegisteredV1"
+    messages: &a38
+      - $ref: "#/channels/UserRegisteredV1/messages/UserRegisteredV1"
+  notificationReceivesUserRegistered:
+    action: receive
+    summary: notification consumes user.registered on its per-replica live queue, and on `notification.events`
+      when it updates a projection or sends an email
+    channel: *a37
+    messages: *a38
+components:
+  messages:
+    DeliveryAssignmentRequestedV1:
+      name: delivery.assignment_requested
+      title: DeliveryAssignmentRequestedV1
+      summary: "The restaurant accepted the order: find a courier for it."
+      contentType: application/json
+      tags:
+        - name: command
+        - name: order
+      payload:
+        allOf:
+          - $ref: ./packages/contracts/schemas/envelope.json
+          - type: object
+            properties:
+              data:
+                $ref: ./packages/contracts/schemas/events/delivery.assignment_requested.v1.json
+      examples:
+        - name: example
+          payload:
+            id: 00000000-0000-4000-8000-000000000008
+            type: delivery.assignment_requested
+            version: 1
+            source: order
+            occurredAt: "2026-12-21T12:00:00.000Z"
+            correlationId: 0f8fad5b-d9cb-469f-a165-70867728950e
+            data:
+              orderId: 0f8fad5b-d9cb-469f-a165-70867728950e
+              customerId: 7c9e6679-7425-40de-944b-e07fc1f90ae7
+              restaurantId: a3bb189e-8bf9-4888-9912-ace4e6543002
+              restaurantName: Qebaptore te Sheshi
+              pickup:
+                line: Rr. Garibaldi 8, Prishtinë
+                location:
+                  lat: 42.6608
+                  lng: 21.1641
+              dropoff:
+                line: Rr. Fehmi Agani 20, Prishtinë
+                location:
+                  lat: 42.6571
+                  lng: 21.1607
+                notes: Second floor, ring twice
+              readyBy: "2026-12-21T12:20:00.000Z"
+              orderTotal: 940
+              currency: EUR
+    DeliveryCourierAssignedV1:
+      name: delivery.courier_assigned
+      title: DeliveryCourierAssignedV1
+      summary: A courier accepted the delivery.
+      contentType: application/json
+      tags:
+        - name: event
+        - name: delivery
+      payload:
+        allOf:
+          - $ref: ./packages/contracts/schemas/envelope.json
+          - type: object
+            properties:
+              data:
+                $ref: ./packages/contracts/schemas/events/delivery.courier_assigned.v1.json
+      examples:
+        - name: example
+          payload:
+            id: 00000000-0000-4000-8000-000000000015
+            type: delivery.courier_assigned
+            version: 1
+            source: delivery
+            occurredAt: "2026-12-21T12:00:00.000Z"
+            correlationId: 0f8fad5b-d9cb-469f-a165-70867728950e
+            data:
+              deliveryId: 886313e1-3b8a-4372-9b90-0c9aee199e5d
+              orderId: 0f8fad5b-d9cb-469f-a165-70867728950e
+              courierId: 16fd2706-8baf-433b-82eb-8c7fada847da
+              courierName: Arben B.
+              vehicle: scooter
+              estimatedDeliveryAt: "2026-12-21T12:32:00.000Z"
+    DeliveryCourierOfferedV1:
+      name: delivery.courier_offered
+      title: DeliveryCourierOfferedV1
+      summary: A delivery was offered to one courier, who must answer before it expires.
+      contentType: application/json
+      tags:
+        - name: event
+        - name: delivery
+      payload:
+        allOf:
+          - $ref: ./packages/contracts/schemas/envelope.json
+          - type: object
+            properties:
+              data:
+                $ref: ./packages/contracts/schemas/events/delivery.courier_offered.v1.json
+      examples:
+        - name: example
+          payload:
+            id: 00000000-0000-4000-8000-000000000014
+            type: delivery.courier_offered
+            version: 1
+            source: delivery
+            occurredAt: "2026-12-21T12:00:00.000Z"
+            correlationId: 0f8fad5b-d9cb-469f-a165-70867728950e
+            data:
+              deliveryId: 886313e1-3b8a-4372-9b90-0c9aee199e5d
+              orderId: 0f8fad5b-d9cb-469f-a165-70867728950e
+              courierId: 16fd2706-8baf-433b-82eb-8c7fada847da
+              restaurantName: Qebaptore te Sheshi
+              pickup:
+                line: Rr. Garibaldi 8, Prishtinë
+                location:
+                  lat: 42.6608
+                  lng: 21.1641
+              dropoff:
+                line: Rr. Fehmi Agani 20, Prishtinë
+                location:
+                  lat: 42.6571
+                  lng: 21.1607
+                notes: Second floor, ring twice
+              distanceMeters: 2350
+              expiresAt: "2026-12-21T12:00:30.000Z"
+    DeliveryDeliveredV1:
+      name: delivery.delivered
+      title: DeliveryDeliveredV1
+      summary: The courier handed the food to the customer.
+      contentType: application/json
+      tags:
+        - name: event
+        - name: delivery
+      payload:
+        allOf:
+          - $ref: ./packages/contracts/schemas/envelope.json
+          - type: object
+            properties:
+              data:
+                $ref: ./packages/contracts/schemas/events/delivery.delivered.v1.json
+      examples:
+        - name: example
+          payload:
+            id: 00000000-0000-4000-8000-000000000018
+            type: delivery.delivered
+            version: 1
+            source: delivery
+            occurredAt: "2026-12-21T12:00:00.000Z"
+            correlationId: 0f8fad5b-d9cb-469f-a165-70867728950e
+            data:
+              deliveryId: 886313e1-3b8a-4372-9b90-0c9aee199e5d
+              orderId: 0f8fad5b-d9cb-469f-a165-70867728950e
+              courierId: 16fd2706-8baf-433b-82eb-8c7fada847da
+              deliveredAt: "2026-12-21T12:31:00.000Z"
+    DeliveryLocationUpdatedV1:
+      name: delivery.location_updated
+      title: DeliveryLocationUpdatedV1
+      summary: "A courier position. Sent often and not stored, so it skips the outbox: losing one is harmless."
+      contentType: application/json
+      tags:
+        - name: event
+        - name: delivery
+      payload:
+        allOf:
+          - $ref: ./packages/contracts/schemas/envelope.json
+          - type: object
+            properties:
+              data:
+                $ref: ./packages/contracts/schemas/events/delivery.location_updated.v1.json
+      examples:
+        - name: example
+          payload:
+            id: 00000000-0000-4000-8000-000000000019
+            type: delivery.location_updated
+            version: 1
+            source: delivery
+            occurredAt: "2026-12-21T12:00:00.000Z"
+            correlationId: 0f8fad5b-d9cb-469f-a165-70867728950e
+            data:
+              courierId: 16fd2706-8baf-433b-82eb-8c7fada847da
+              orderId: 0f8fad5b-d9cb-469f-a165-70867728950e
+              deliveryId: 886313e1-3b8a-4372-9b90-0c9aee199e5d
+              location:
+                lat: 42.659
+                lng: 21.1625
+              heading: 135
+              etaSeconds: 420
+              recordedAt: "2026-12-21T12:00:00.000Z"
+    DeliveryNoCourierFoundV1:
+      name: delivery.no_courier_found
+      title: DeliveryNoCourierFoundV1
+      summary: No courier took the delivery in time. Triggers a refund.
+      contentType: application/json
+      tags:
+        - name: event
+        - name: delivery
+      payload:
+        allOf:
+          - $ref: ./packages/contracts/schemas/envelope.json
+          - type: object
+            properties:
+              data:
+                $ref: ./packages/contracts/schemas/events/delivery.no_courier_found.v1.json
+      examples:
+        - name: example
+          payload:
+            id: 00000000-0000-4000-8000-000000000016
+            type: delivery.no_courier_found
+            version: 1
+            source: delivery
+            occurredAt: "2026-12-21T12:00:00.000Z"
+            correlationId: 0f8fad5b-d9cb-469f-a165-70867728950e
+            data:
+              deliveryId: 886313e1-3b8a-4372-9b90-0c9aee199e5d
+              orderId: 0f8fad5b-d9cb-469f-a165-70867728950e
+              attempts: 5
+    DeliveryPickedUpV1:
+      name: delivery.picked_up
+      title: DeliveryPickedUpV1
+      summary: The courier collected the food from the restaurant.
+      contentType: application/json
+      tags:
+        - name: event
+        - name: delivery
+      payload:
+        allOf:
+          - $ref: ./packages/contracts/schemas/envelope.json
+          - type: object
+            properties:
+              data:
+                $ref: ./packages/contracts/schemas/events/delivery.picked_up.v1.json
+      examples:
+        - name: example
+          payload:
+            id: 00000000-0000-4000-8000-000000000017
+            type: delivery.picked_up
+            version: 1
+            source: delivery
+            occurredAt: "2026-12-21T12:00:00.000Z"
+            correlationId: 0f8fad5b-d9cb-469f-a165-70867728950e
+            data:
+              deliveryId: 886313e1-3b8a-4372-9b90-0c9aee199e5d
+              orderId: 0f8fad5b-d9cb-469f-a165-70867728950e
+              courierId: 16fd2706-8baf-433b-82eb-8c7fada847da
+              estimatedDeliveryAt: "2026-12-21T12:30:00.000Z"
+    OrderCancelledV1:
+      name: order.cancelled
+      title: OrderCancelledV1
+      summary: The order was cancelled. Every service drops its work for it.
+      contentType: application/json
+      tags:
+        - name: event
+        - name: order
+      payload:
+        allOf:
+          - $ref: ./packages/contracts/schemas/envelope.json
+          - type: object
+            properties:
+              data:
+                $ref: ./packages/contracts/schemas/events/order.cancelled.v1.json
+      examples:
+        - name: example
+          payload:
+            id: 00000000-0000-4000-8000-000000000006
+            type: order.cancelled
+            version: 1
+            source: order
+            occurredAt: "2026-12-21T12:00:00.000Z"
+            correlationId: 0f8fad5b-d9cb-469f-a165-70867728950e
+            data:
+              orderId: 0f8fad5b-d9cb-469f-a165-70867728950e
+              customerId: 7c9e6679-7425-40de-944b-e07fc1f90ae7
+              restaurantId: a3bb189e-8bf9-4888-9912-ace4e6543002
+              reason: restaurant_rejected
+              refundRequired: true
+    OrderCreatedV1:
+      name: order.created
+      title: OrderCreatedV1
+      summary: A customer placed an order. It now waits for payment.
+      contentType: application/json
+      tags:
+        - name: event
+        - name: order
+      payload:
+        allOf:
+          - $ref: ./packages/contracts/schemas/envelope.json
+          - type: object
+            properties:
+              data:
+                $ref: ./packages/contracts/schemas/events/order.created.v1.json
+      examples:
+        - name: example
+          payload:
+            id: 00000000-0000-4000-8000-000000000003
+            type: order.created
+            version: 1
+            source: order
+            occurredAt: "2026-12-21T12:00:00.000Z"
+            correlationId: 0f8fad5b-d9cb-469f-a165-70867728950e
+            data:
+              orderId: 0f8fad5b-d9cb-469f-a165-70867728950e
+              customerId: 7c9e6679-7425-40de-944b-e07fc1f90ae7
+              restaurantId: a3bb189e-8bf9-4888-9912-ace4e6543002
+              restaurantName: Qebaptore te Sheshi
+              items:
+                - menuItemId: 9b2c3d4e-5f60-4718-8a9b-0c1d2e3f4a5b
+                  name: Qebapa, 10 pieces
+                  quantity: 2
+                  unitPrice: 400
+              subtotal: 800
+              deliveryFee: 100
+              serviceFee: 40
+              discount: 0
+              total: 940
+              currency: EUR
+              deliveryAddress:
+                line: Rr. Fehmi Agani 20, Prishtinë
+                location:
+                  lat: 42.6571
+                  lng: 21.1607
+                notes: Second floor, ring twice
+              pickupAddress:
+                line: Rr. Garibaldi 8, Prishtinë
+                location:
+                  lat: 42.6608
+                  lng: 21.1641
+              paymentDueAt: "2026-12-21T12:15:00.000Z"
+    OrderPaidV1:
+      name: order.paid
+      title: OrderPaidV1
+      summary: Payment for the order succeeded. The restaurant can now accept or reject it.
+      contentType: application/json
+      tags:
+        - name: event
+        - name: order
+      payload:
+        allOf:
+          - $ref: ./packages/contracts/schemas/envelope.json
+          - type: object
+            properties:
+              data:
+                $ref: ./packages/contracts/schemas/events/order.paid.v1.json
+      examples:
+        - name: example
+          payload:
+            id: 00000000-0000-4000-8000-000000000004
+            type: order.paid
+            version: 1
+            source: order
+            occurredAt: "2026-12-21T12:00:00.000Z"
+            correlationId: 0f8fad5b-d9cb-469f-a165-70867728950e
+            data:
+              orderId: 0f8fad5b-d9cb-469f-a165-70867728950e
+              customerId: 7c9e6679-7425-40de-944b-e07fc1f90ae7
+              customerName: Arta Krasniqi
+              restaurantId: a3bb189e-8bf9-4888-9912-ace4e6543002
+              items:
+                - menuItemId: 9b2c3d4e-5f60-4718-8a9b-0c1d2e3f4a5b
+                  name: Qebapa, 10 pieces
+                  quantity: 2
+                  unitPrice: 400
+              total: 940
+              currency: EUR
+              deliveryAddress:
+                line: Rr. Fehmi Agani 20, Prishtinë
+                location:
+                  lat: 42.6571
+                  lng: 21.1607
+                notes: Second floor, ring twice
+              placedAt: "2026-12-21T12:00:00.000Z"
+              respondBy: "2026-12-21T12:05:00.000Z"
+    OrderStatusChangedV1:
+      name: order.status_changed
+      title: OrderStatusChangedV1
+      summary: The order moved to a new status. Drives the live tracking screens.
+      contentType: application/json
+      tags:
+        - name: event
+        - name: order
+      payload:
+        allOf:
+          - $ref: ./packages/contracts/schemas/envelope.json
+          - type: object
+            properties:
+              data:
+                $ref: ./packages/contracts/schemas/events/order.status_changed.v1.json
+      examples:
+        - name: example
+          payload:
+            id: 00000000-0000-4000-8000-000000000005
+            type: order.status_changed
+            version: 1
+            source: order
+            occurredAt: "2026-12-21T12:00:00.000Z"
+            correlationId: 0f8fad5b-d9cb-469f-a165-70867728950e
+            data:
+              orderId: 0f8fad5b-d9cb-469f-a165-70867728950e
+              customerId: 7c9e6679-7425-40de-944b-e07fc1f90ae7
+              restaurantId: a3bb189e-8bf9-4888-9912-ace4e6543002
+              status: preparing
+              previousStatus: paid
+              changedAt: "2026-12-21T12:00:00.000Z"
+              estimatedDeliveryAt: "2026-12-21T12:35:00.000Z"
+    PaymentRefundRequestedV1:
+      name: payment.refund_requested
+      title: PaymentRefundRequestedV1
+      summary: "Saga compensation: return the money for this order."
+      contentType: application/json
+      tags:
+        - name: command
+        - name: order
+      payload:
+        allOf:
+          - $ref: ./packages/contracts/schemas/envelope.json
+          - type: object
+            properties:
+              data:
+                $ref: ./packages/contracts/schemas/events/payment.refund_requested.v1.json
+      examples:
+        - name: example
+          payload:
+            id: 00000000-0000-4000-8000-000000000007
+            type: payment.refund_requested
+            version: 1
+            source: order
+            occurredAt: "2026-12-21T12:00:00.000Z"
+            correlationId: 0f8fad5b-d9cb-469f-a165-70867728950e
+            data:
+              orderId: 0f8fad5b-d9cb-469f-a165-70867728950e
+              reason: restaurant_rejected
+    PaymentRefundedV1:
+      name: payment.refunded
+      title: PaymentRefundedV1
+      summary: Money for the order was returned to the customer.
+      contentType: application/json
+      tags:
+        - name: event
+        - name: payment
+      payload:
+        allOf:
+          - $ref: ./packages/contracts/schemas/envelope.json
+          - type: object
+            properties:
+              data:
+                $ref: ./packages/contracts/schemas/events/payment.refunded.v1.json
+      examples:
+        - name: example
+          payload:
+            id: 00000000-0000-4000-8000-000000000010
+            type: payment.refunded
+            version: 1
+            source: payment
+            occurredAt: "2026-12-21T12:00:00.000Z"
+            correlationId: 0f8fad5b-d9cb-469f-a165-70867728950e
+            data:
+              paymentId: c56a4180-65aa-42ec-a945-5fd21dec0538
+              orderId: 0f8fad5b-d9cb-469f-a165-70867728950e
+              customerId: 7c9e6679-7425-40de-944b-e07fc1f90ae7
+              amount: 940
+              currency: EUR
+              reason: restaurant_rejected
+    PaymentSucceededV1:
+      name: payment.succeeded
+      title: PaymentSucceededV1
+      summary: The customer paid for the order.
+      contentType: application/json
+      tags:
+        - name: event
+        - name: payment
+      payload:
+        allOf:
+          - $ref: ./packages/contracts/schemas/envelope.json
+          - type: object
+            properties:
+              data:
+                $ref: ./packages/contracts/schemas/events/payment.succeeded.v1.json
+      examples:
+        - name: example
+          payload:
+            id: 00000000-0000-4000-8000-000000000009
+            type: payment.succeeded
+            version: 1
+            source: payment
+            occurredAt: "2026-12-21T12:00:00.000Z"
+            correlationId: 0f8fad5b-d9cb-469f-a165-70867728950e
+            data:
+              paymentId: c56a4180-65aa-42ec-a945-5fd21dec0538
+              orderId: 0f8fad5b-d9cb-469f-a165-70867728950e
+              customerId: 7c9e6679-7425-40de-944b-e07fc1f90ae7
+              amount: 940
+              currency: EUR
+              provider: fake
+    RestaurantCreatedV1:
+      name: restaurant.created
+      title: RestaurantCreatedV1
+      summary: A restaurant was added to the platform.
+      contentType: application/json
+      tags:
+        - name: event
+        - name: restaurant
+      payload:
+        allOf:
+          - $ref: ./packages/contracts/schemas/envelope.json
+          - type: object
+            properties:
+              data:
+                $ref: ./packages/contracts/schemas/events/restaurant.created.v1.json
+      examples:
+        - name: example
+          payload:
+            id: 00000000-0000-4000-8000-000000000002
+            type: restaurant.created
+            version: 1
+            source: restaurant
+            occurredAt: "2026-12-21T12:00:00.000Z"
+            correlationId: a3bb189e-8bf9-4888-9912-ace4e6543002
+            data:
+              restaurantId: a3bb189e-8bf9-4888-9912-ace4e6543002
+              ownerId: e02fd0e4-00fd-490a-a8f4-5c8d8b8e0a51
+              name: Qebaptore te Sheshi
+              address:
+                line: Rr. Garibaldi 8, Prishtinë
+                location:
+                  lat: 42.6608
+                  lng: 21.1641
+    RestaurantOrderAcceptedV1:
+      name: restaurant.order_accepted
+      title: RestaurantOrderAcceptedV1
+      summary: The restaurant accepted the order and started preparing it.
+      contentType: application/json
+      tags:
+        - name: event
+        - name: restaurant
+      payload:
+        allOf:
+          - $ref: ./packages/contracts/schemas/envelope.json
+          - type: object
+            properties:
+              data:
+                $ref: ./packages/contracts/schemas/events/restaurant.order_accepted.v1.json
+      examples:
+        - name: example
+          payload:
+            id: 00000000-0000-4000-8000-000000000011
+            type: restaurant.order_accepted
+            version: 1
+            source: restaurant
+            occurredAt: "2026-12-21T12:00:00.000Z"
+            correlationId: 0f8fad5b-d9cb-469f-a165-70867728950e
+            data:
+              orderId: 0f8fad5b-d9cb-469f-a165-70867728950e
+              restaurantId: a3bb189e-8bf9-4888-9912-ace4e6543002
+              prepTimeMinutes: 20
+              readyBy: "2026-12-21T12:20:00.000Z"
+    RestaurantOrderReadyV1:
+      name: restaurant.order_ready
+      title: RestaurantOrderReadyV1
+      summary: The food is packed and waiting for the courier.
+      contentType: application/json
+      tags:
+        - name: event
+        - name: restaurant
+      payload:
+        allOf:
+          - $ref: ./packages/contracts/schemas/envelope.json
+          - type: object
+            properties:
+              data:
+                $ref: ./packages/contracts/schemas/events/restaurant.order_ready.v1.json
+      examples:
+        - name: example
+          payload:
+            id: 00000000-0000-4000-8000-000000000013
+            type: restaurant.order_ready
+            version: 1
+            source: restaurant
+            occurredAt: "2026-12-21T12:00:00.000Z"
+            correlationId: 0f8fad5b-d9cb-469f-a165-70867728950e
+            data:
+              orderId: 0f8fad5b-d9cb-469f-a165-70867728950e
+              restaurantId: a3bb189e-8bf9-4888-9912-ace4e6543002
+    RestaurantOrderRejectedV1:
+      name: restaurant.order_rejected
+      title: RestaurantOrderRejectedV1
+      summary: The restaurant declined the order.
+      contentType: application/json
+      tags:
+        - name: event
+        - name: restaurant
+      payload:
+        allOf:
+          - $ref: ./packages/contracts/schemas/envelope.json
+          - type: object
+            properties:
+              data:
+                $ref: ./packages/contracts/schemas/events/restaurant.order_rejected.v1.json
+      examples:
+        - name: example
+          payload:
+            id: 00000000-0000-4000-8000-000000000012
+            type: restaurant.order_rejected
+            version: 1
+            source: restaurant
+            occurredAt: "2026-12-21T12:00:00.000Z"
+            correlationId: 0f8fad5b-d9cb-469f-a165-70867728950e
+            data:
+              orderId: 0f8fad5b-d9cb-469f-a165-70867728950e
+              restaurantId: a3bb189e-8bf9-4888-9912-ace4e6543002
+              reason: Kitchen is closing early tonight
+    UserRegisteredV1:
+      name: user.registered
+      title: UserRegisteredV1
+      summary: A new account was created.
+      contentType: application/json
+      tags:
+        - name: event
+        - name: auth
+      payload:
+        allOf:
+          - $ref: ./packages/contracts/schemas/envelope.json
+          - type: object
+            properties:
+              data:
+                $ref: ./packages/contracts/schemas/events/user.registered.v1.json
+      examples:
+        - name: example
+          payload:
+            id: 00000000-0000-4000-8000-000000000001
+            type: user.registered
+            version: 1
+            source: auth
+            occurredAt: "2026-12-21T12:00:00.000Z"
+            correlationId: 7c9e6679-7425-40de-944b-e07fc1f90ae7
+            data:
+              userId: 7c9e6679-7425-40de-944b-e07fc1f90ae7
+              email: arta@example.com
+              name: Arta Krasniqi
+              role: customer

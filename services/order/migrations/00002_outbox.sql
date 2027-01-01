@@ -1,0 +1,5 @@
+-- +goose Up
+-- Intentionally empty: the outbox and inbox tables come from the shared schema in
+-- packages/go-kit/outbox, which db.Migrate applies before these migrations.
+-- The file stays because databases that ran it have version 2 recorded, so a new
+-- migration reusing that number would be skipped there.

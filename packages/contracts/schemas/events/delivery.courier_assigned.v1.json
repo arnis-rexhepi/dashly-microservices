@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dashly.dev/events/delivery.courier_assigned.v1.json",
+  "title": "DeliveryCourierAssignedV1",
+  "x-kind": "event",
+  "x-producer": "delivery",
+  "x-consumers": ["order", "restaurant", "notification"],
+  "type": "object",
+  "required": [
+    "deliveryId",
+    "orderId",
+    "courierId",
+    "courierName",
+    "vehicle",
+    "estimatedDeliveryAt"
+  ],
+  "properties": {
+    "deliveryId": {
+      "$ref": "../common.json#/$defs/Uuid"
+    },
+    "orderId": {
+      "$ref": "../common.json#/$defs/Uuid"
+    },
+    "courierId": {
+      "$ref": "../common.json#/$defs/Uuid"
+    },
+    "courierName": {
+      "type": "string"
+    },
+    "vehicle": {
+      "type": "string",
+      "enum": ["bicycle", "scooter", "car"]
+    },
+    "estimatedDeliveryAt": {
+      "$ref": "../common.json#/$defs/Timestamp"
+    }
+  },
+  "description": "A courier accepted the delivery."
+}

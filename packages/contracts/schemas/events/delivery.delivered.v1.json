@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dashly.dev/events/delivery.delivered.v1.json",
+  "title": "DeliveryDeliveredV1",
+  "x-kind": "event",
+  "x-producer": "delivery",
+  "x-consumers": ["order", "restaurant", "notification"],
+  "type": "object",
+  "required": ["deliveryId", "orderId", "courierId", "deliveredAt"],
+  "properties": {
+    "deliveryId": {
+      "$ref": "../common.json#/$defs/Uuid"
+    },
+    "orderId": {
+      "$ref": "../common.json#/$defs/Uuid"
+    },
+    "courierId": {
+      "$ref": "../common.json#/$defs/Uuid"
+    },
+    "deliveredAt": {
+      "$ref": "../common.json#/$defs/Timestamp"
+    }
+  },
+  "description": "The courier handed the food to the customer."
+}

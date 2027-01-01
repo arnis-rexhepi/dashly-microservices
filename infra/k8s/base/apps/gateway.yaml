@@ -1,0 +1,105 @@
+# Public entry point: routing, JWT checks and rate limits.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: gateway
+  labels:
+    app.kubernetes.io/name: gateway
+    app.kubernetes.io/part-of: dashly
+    dashly/tier: edge
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: gateway
+  template:
+    metadata:
+      # Prometheus finds the pods through the Kubernetes API (see prometheus.k8s.yml).
+      annotations:
+        prometheus.io/scrape: 'true'
+        prometheus.io/port: '9091'
+      labels:
+        app.kubernetes.io/name: gateway
+        app.kubernetes.io/part-of: dashly
+        dashly/tier: edge
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: { type: RuntimeDefault }
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: gateway
+          image: dashly/gateway
+          imagePullPolicy: IfNotPresent
+          ports:
+            - { name: http, containerPort: 8080 }
+            - { name: metrics, containerPort: 9091 }
+          envFrom:
+            - configMapRef: { name: dashly-config }
+          env:
+            - name: PORT
+              value: '8080'
+            - name: OTEL_SERVICE_NAME
+              value: gateway
+            # Only passwords are secrets; the URLs are built from them here.
+            - name: RABBITMQ_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: dashly-secrets, key: RABBITMQ_PASSWORD }
+            - name: RABBITMQ_URL
+              value: amqp://dashly:$(RABBITMQ_PASSWORD)@rabbitmq:5672
+            - name: METRICS_PORT
+              value: '9091'
+            - name: REDIS_URL
+              value: redis://redis:6379/0
+            - name: RABBITMQ_MANAGEMENT_URL
+              value: http://rabbitmq:15672
+            - name: RABBITMQ_USER
+              value: dashly
+            - name: PROMETHEUS_URL
+              value: http://prometheus:9090
+            - name: AUTH_URL
+              value: http://auth:8081
+            - name: RESTAURANT_URL
+              value: http://restaurant:8082
+            - name: ORDER_URL
+              value: http://order:8083
+            - name: PAYMENT_URL
+              value: http://payment:8084
+            - name: DELIVERY_URL
+              value: http://delivery:8085
+            - name: NOTIFICATION_URL
+              value: http://notification:8086
+          startupProbe:
+            httpGet: { path: /health/live, port: http }
+            periodSeconds: 5
+            failureThreshold: 30
+          readinessProbe:
+            httpGet: { path: /health/ready, port: http }
+            periodSeconds: 10
+            failureThreshold: 3
+          livenessProbe:
+            httpGet: { path: /health/live, port: http }
+            periodSeconds: 20
+            failureThreshold: 3
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { cpu: 500m, memory: 384Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false
+            capabilities: { drop: [ALL] }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: gateway
+  labels:
+    app.kubernetes.io/name: gateway
+    app.kubernetes.io/part-of: dashly
+    dashly/tier: edge
+spec:
+  selector:
+    app.kubernetes.io/name: gateway
+  ports:
+    - { name: http, port: 8080, targetPort: http }
+    - { name: metrics, port: 9091, targetPort: metrics }

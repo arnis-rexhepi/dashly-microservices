@@ -1,0 +1,47 @@
+# Prometheus config for Kubernetes. Docker Compose uses prometheus.yml instead.
+#
+# A Service spreads requests over its pods, so scraping order:8083 would read a
+# different replica each time. Here Prometheus asks the Kubernetes API for the
+# pods themselves and scrapes every pod that has the prometheus.io/scrape
+# annotation, on the port named by prometheus.io/port.
+global:
+  scrape_interval: 10s
+  evaluation_interval: 10s
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+scrape_configs:
+  # The same job name and "service" label as in Docker Compose, so the alerts
+  # and Grafana dashboards work unchanged.
+  - job_name: services
+    kubernetes_sd_configs:
+      - role: pod
+        namespaces: { own_namespace: true }
+    relabel_configs:
+      - source_labels: [__meta_kubernetes_pod_annotation_prometheus_io_scrape]
+        regex: 'true'
+        action: keep
+      # Pods that are starting or finished have nothing to scrape.
+      - source_labels: [__meta_kubernetes_pod_phase]
+        regex: Pending|Succeeded|Failed
+        action: drop
+      # One target per pod on the annotated port. Pods with several ports give one
+      # target per port first; after this rewrite they are identical and merge.
+      - source_labels: [__address__, __meta_kubernetes_pod_annotation_prometheus_io_port]
+        regex: '([^:]+)(?::\d+)?;(\d+)'
+        replacement: '$1:$2'
+        target_label: __address__
+      - source_labels: [__meta_kubernetes_pod_label_app_kubernetes_io_name]
+        target_label: service
+      - source_labels: [__meta_kubernetes_pod_name]
+        target_label: pod
+
+  # RabbitMQ and the collector each run as a single pod, so their Service is fine.
+  - job_name: rabbitmq
+    static_configs:
+      - targets: ['rabbitmq:15692']
+
+  - job_name: traces
+    static_configs:
+      - targets: ['otel-collector:8889']

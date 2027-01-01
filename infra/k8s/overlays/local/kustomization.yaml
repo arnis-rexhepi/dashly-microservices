@@ -1,0 +1,37 @@
+# Local kind cluster: images built on this machine and loaded into kind, secrets
+# from secrets.env and postgres.env (copied from the .example files; never commit
+# the real ones), demo data, the courier bots, and NodePorts that kind maps to
+# localhost.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: dashly
+
+resources:
+  - ../../base
+  - courier-simulator.yaml
+
+secretGenerator:
+  - name: dashly-secrets
+    envs: [secrets.env]
+  - name: dashly-postgres
+    envs: [postgres.env]
+
+configMapGenerator:
+  # The same bot settings Docker Compose uses.
+  - name: courier-simulator-config
+    envs: [../../../env/courier-simulator.env]
+
+# scripts/up.sh builds every image with the :dev tag and loads it into kind.
+images:
+  - { name: dashly/gateway, newTag: dev }
+  - { name: dashly/auth, newTag: dev }
+  - { name: dashly/restaurant, newTag: dev }
+  - { name: dashly/order, newTag: dev }
+  - { name: dashly/payment, newTag: dev }
+  - { name: dashly/delivery, newTag: dev }
+  - { name: dashly/notification, newTag: dev }
+  - { name: dashly/web, newTag: dev }
+
+patches:
+  - path: nodeports.yaml
+  - path: local-settings.yaml

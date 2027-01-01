@@ -1,0 +1,9 @@
+{
+  "name": "@dashly/tsconfig",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Shared TypeScript settings for every Node package",
+  "files": [
+    "*.json"
+  ]
+}

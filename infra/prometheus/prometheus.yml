@@ -1,0 +1,32 @@
+global:
+  scrape_interval: 10s
+  evaluation_interval: 10s
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+scrape_configs:
+  - job_name: services
+    static_configs:
+      - targets: ['gateway:9091']
+        labels: { service: gateway }
+      - targets: ['auth:8081']
+        labels: { service: auth }
+      - targets: ['restaurant:8082']
+        labels: { service: restaurant }
+      - targets: ['order:8083']
+        labels: { service: order }
+      - targets: ['payment:8084']
+        labels: { service: payment }
+      - targets: ['delivery:8085']
+        labels: { service: delivery }
+      - targets: ['notification:8086']
+        labels: { service: notification }
+
+  - job_name: rabbitmq
+    static_configs:
+      - targets: ['rabbitmq:15692']
+
+  - job_name: traces
+    static_configs:
+      - targets: ['otel-collector:8889']

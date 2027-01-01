@@ -1,0 +1,92 @@
+# Orders and the saga that coordinates payment, kitchen and delivery.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: order
+  labels:
+    app.kubernetes.io/name: order
+    app.kubernetes.io/part-of: dashly
+    dashly/tier: service
+spec:
+  # No replicas field: the HorizontalPodAutoscaler in order-hpa.yaml owns the count,
+  # and a fixed number here would reset it on every apply.
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: order
+  template:
+    metadata:
+      # Prometheus finds the pods through the Kubernetes API (see prometheus.k8s.yml).
+      annotations:
+        prometheus.io/scrape: 'true'
+        prometheus.io/port: '8083'
+      labels:
+        app.kubernetes.io/name: order
+        app.kubernetes.io/part-of: dashly
+        dashly/tier: service
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: { type: RuntimeDefault }
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: order
+          image: dashly/order
+          imagePullPolicy: IfNotPresent
+          ports:
+            - { name: http, containerPort: 8083 }
+          envFrom:
+            - configMapRef: { name: dashly-config }
+          env:
+            - name: PORT
+              value: '8083'
+            - name: OTEL_SERVICE_NAME
+              value: order
+            # Only passwords are secrets; the URLs are built from them here.
+            - name: RABBITMQ_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: dashly-secrets, key: RABBITMQ_PASSWORD }
+            - name: RABBITMQ_URL
+              value: amqp://dashly:$(RABBITMQ_PASSWORD)@rabbitmq:5672
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: dashly-postgres, key: ORDER_DB_PASSWORD }
+            - name: DATABASE_URL
+              value: postgres://orders:$(DB_PASSWORD)@postgres:5432/orders?sslmode=disable
+            - name: RESTAURANT_URL
+              value: http://restaurant:8082
+            - name: INTERNAL_SERVICE_TOKEN
+              valueFrom:
+                secretKeyRef: { name: dashly-secrets, key: INTERNAL_SERVICE_TOKEN }
+          startupProbe:
+            httpGet: { path: /health/live, port: http }
+            periodSeconds: 5
+            failureThreshold: 30
+          readinessProbe:
+            httpGet: { path: /health/ready, port: http }
+            periodSeconds: 10
+            failureThreshold: 3
+          livenessProbe:
+            httpGet: { path: /health/live, port: http }
+            periodSeconds: 20
+            failureThreshold: 3
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { cpu: 500m, memory: 384Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: order
+  labels:
+    app.kubernetes.io/name: order
+    app.kubernetes.io/part-of: dashly
+    dashly/tier: service
+spec:
+  selector:
+    app.kubernetes.io/name: order
+  ports:
+    - { name: http, port: 8083, targetPort: http }

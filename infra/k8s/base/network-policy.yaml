@@ -1,0 +1,13 @@
+# Pods only accept traffic from inside the dashly namespace. Only the web app and
+# the gateway are reachable from outside, through their NodePort services.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: same-namespace-only
+spec:
+  podSelector:
+    matchLabels: { dashly/tier: service }
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector: {}

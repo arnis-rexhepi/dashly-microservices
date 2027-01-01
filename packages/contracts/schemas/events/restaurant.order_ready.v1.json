@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dashly.dev/events/restaurant.order_ready.v1.json",
+  "title": "RestaurantOrderReadyV1",
+  "x-kind": "event",
+  "x-producer": "restaurant",
+  "x-consumers": ["order", "delivery", "notification"],
+  "type": "object",
+  "required": ["orderId", "restaurantId"],
+  "properties": {
+    "orderId": {
+      "$ref": "../common.json#/$defs/Uuid"
+    },
+    "restaurantId": {
+      "$ref": "../common.json#/$defs/Uuid"
+    }
+  },
+  "description": "The food is packed and waiting for the courier."
+}

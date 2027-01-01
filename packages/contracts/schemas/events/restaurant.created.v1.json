@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dashly.dev/events/restaurant.created.v1.json",
+  "title": "RestaurantCreatedV1",
+  "x-kind": "event",
+  "x-producer": "restaurant",
+  "x-consumers": ["notification"],
+  "type": "object",
+  "required": ["restaurantId", "ownerId", "name", "address"],
+  "properties": {
+    "restaurantId": {
+      "$ref": "../common.json#/$defs/Uuid"
+    },
+    "ownerId": {
+      "$ref": "../common.json#/$defs/Uuid"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "address": {
+      "$ref": "../common.json#/$defs/Address"
+    }
+  },
+  "description": "A restaurant was added to the platform."
+}

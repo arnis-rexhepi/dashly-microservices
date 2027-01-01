@@ -1,0 +1,313 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Dashly auth service",
+    "version": "1.0.0",
+    "description": "Accounts, sign-in, sessions and the public keys that verify access tokens. Through the gateway every path is prefixed with /api."
+  },
+  "servers": [{ "url": "/api", "description": "Through the API gateway" }],
+  "tags": [
+    { "name": "Sessions", "description": "Sign up, sign in, refresh and sign out" },
+    { "name": "Account", "description": "The signed-in user" },
+    { "name": "Admin", "description": "Admin-only endpoints" },
+    { "name": "Keys", "description": "Public keys for verifying access tokens" }
+  ],
+  "paths": {
+    "/auth/register": {
+      "post": {
+        "tags": ["Sessions"],
+        "summary": "Create an account and sign in",
+        "description": "Creates the account, publishes user.registered and sets the refresh cookie.",
+        "operationId": "register",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/RegisterRequest" } } }
+        },
+        "responses": {
+          "201": {
+            "description": "Account created and signed in",
+            "headers": { "Set-Cookie": { "$ref": "#/components/headers/SetRefreshCookie" } },
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Session" } } }
+          },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "409": {
+            "description": "The email is already registered (code email_taken)",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } }
+          },
+          "422": { "$ref": "#/components/responses/ValidationFailed" }
+        }
+      }
+    },
+    "/auth/login": {
+      "post": {
+        "tags": ["Sessions"],
+        "summary": "Sign in with email and password",
+        "operationId": "login",
+        "security": [],
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/LoginRequest" } } }
+        },
+        "responses": {
+          "200": {
+            "description": "Signed in",
+            "headers": { "Set-Cookie": { "$ref": "#/components/headers/SetRefreshCookie" } },
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Session" } } }
+          },
+          "400": { "$ref": "#/components/responses/BadRequest" },
+          "401": {
+            "description": "Wrong email or password (code invalid_credentials). The same answer is given for unknown emails.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } }
+          },
+          "422": { "$ref": "#/components/responses/ValidationFailed" },
+          "429": {
+            "description": "Too many failed attempts for this email in the last 15 minutes (code too_many_attempts)",
+            "headers": {
+              "Retry-After": { "description": "Seconds until sign-in is allowed again", "schema": { "type": "integer" } }
+            },
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } }
+          }
+        }
+      }
+    },
+    "/auth/refresh": {
+      "post": {
+        "tags": ["Sessions"],
+        "summary": "Get a new access token",
+        "description": "Swaps the refresh cookie for a new one and returns a new access token. Presenting a refresh token that was already swapped revokes every token of that sign-in.",
+        "operationId": "refresh",
+        "security": [{ "refreshCookie": [] }],
+        "responses": {
+          "200": {
+            "description": "New session",
+            "headers": { "Set-Cookie": { "$ref": "#/components/headers/SetRefreshCookie" } },
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Session" } } }
+          },
+          "401": {
+            "description": "Missing, expired, revoked or reused refresh token (code invalid_refresh_token). The cookie is cleared.",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } }
+          }
+        }
+      }
+    },
+    "/auth/logout": {
+      "post": {
+        "tags": ["Sessions"],
+        "summary": "Sign out",
+        "description": "Revokes the session of the refresh cookie and clears the cookie. Always succeeds.",
+        "operationId": "logout",
+        "security": [{ "refreshCookie": [] }, {}],
+        "responses": {
+          "204": { "description": "Signed out" }
+        }
+      }
+    },
+    "/auth/me": {
+      "get": {
+        "tags": ["Account"],
+        "summary": "The signed-in user",
+        "operationId": "me",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "The user",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["user"],
+                  "properties": { "user": { "$ref": "#/components/schemas/User" } }
+                }
+              }
+            }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" }
+        }
+      }
+    },
+    "/auth/admin/users": {
+      "get": {
+        "tags": ["Admin"],
+        "summary": "List users, newest first",
+        "operationId": "listUsers",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [
+          {
+            "name": "role",
+            "in": "query",
+            "schema": { "$ref": "#/components/schemas/Role" }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": { "type": "integer", "minimum": 1, "maximum": 10000, "default": 1 }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": { "type": "integer", "minimum": 1, "maximum": 100, "default": 20 }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "One page of users",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/UserPage" } } }
+          },
+          "401": { "$ref": "#/components/responses/Unauthorized" },
+          "403": { "$ref": "#/components/responses/Forbidden" },
+          "422": { "$ref": "#/components/responses/ValidationFailed" }
+        }
+      }
+    },
+    "/.well-known/jwks.json": {
+      "get": {
+        "tags": ["Keys"],
+        "summary": "Public keys for verifying access tokens",
+        "description": "Every key that may have signed a still-valid token. Used by the gateway and every service; not routed by the gateway.",
+        "operationId": "jwks",
+        "security": [],
+        "servers": [{ "url": "/", "description": "Inside the cluster" }],
+        "responses": {
+          "200": {
+            "description": "JSON Web Key Set",
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/JWKS" } } }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT",
+        "description": "EdDSA (Ed25519) access token, valid for 15 minutes"
+      },
+      "refreshCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "dashly_refresh",
+        "description": "httpOnly refresh token cookie, Path=/api/auth, SameSite=Lax"
+      }
+    },
+    "headers": {
+      "SetRefreshCookie": {
+        "description": "dashly_refresh=<token>; Path=/api/auth; Max-Age=2592000; HttpOnly; Secure; SameSite=Lax",
+        "schema": { "type": "string" }
+      }
+    },
+    "responses": {
+      "BadRequest": {
+        "description": "Malformed body (code bad_request)",
+        "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } }
+      },
+      "Unauthorized": {
+        "description": "Not signed in or token expired (code unauthorized)",
+        "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } }
+      },
+      "Forbidden": {
+        "description": "Signed in with a role that may not do this (code forbidden)",
+        "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } }
+      },
+      "ValidationFailed": {
+        "description": "Some fields are invalid (code validation_failed)",
+        "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } }
+      }
+    },
+    "schemas": {
+      "Role": {
+        "type": "string",
+        "enum": ["customer", "courier", "restaurant", "admin"]
+      },
+      "RegisterRequest": {
+        "type": "object",
+        "required": ["email", "password", "name", "role"],
+        "additionalProperties": false,
+        "properties": {
+          "email": { "type": "string", "format": "email", "maxLength": 254 },
+          "password": { "type": "string", "minLength": 10, "maxLength": 128 },
+          "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+          "role": { "type": "string", "enum": ["customer", "courier", "restaurant"] }
+        }
+      },
+      "LoginRequest": {
+        "type": "object",
+        "required": ["email", "password"],
+        "additionalProperties": false,
+        "properties": {
+          "email": { "type": "string", "format": "email" },
+          "password": { "type": "string", "maxLength": 128 }
+        }
+      },
+      "User": {
+        "type": "object",
+        "required": ["id", "email", "name", "role", "createdAt"],
+        "properties": {
+          "id": { "type": "string", "format": "uuid" },
+          "email": { "type": "string", "format": "email" },
+          "name": { "type": "string" },
+          "role": { "$ref": "#/components/schemas/Role" },
+          "createdAt": { "type": "string", "format": "date-time" }
+        }
+      },
+      "Session": {
+        "type": "object",
+        "required": ["user", "accessToken", "expiresIn"],
+        "properties": {
+          "user": { "$ref": "#/components/schemas/User" },
+          "accessToken": { "type": "string", "description": "EdDSA JWT" },
+          "expiresIn": { "type": "integer", "description": "Seconds until the access token expires", "examples": [900] }
+        }
+      },
+      "UserPage": {
+        "type": "object",
+        "required": ["items", "page", "pageSize", "total"],
+        "properties": {
+          "items": { "type": "array", "items": { "$ref": "#/components/schemas/User" } },
+          "page": { "type": "integer" },
+          "pageSize": { "type": "integer" },
+          "total": { "type": "integer" }
+        }
+      },
+      "JWKS": {
+        "type": "object",
+        "required": ["keys"],
+        "properties": {
+          "keys": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["kty", "crv", "x", "kid"],
+              "properties": {
+                "kty": { "const": "OKP" },
+                "crv": { "const": "Ed25519" },
+                "x": { "type": "string", "description": "base64url public key" },
+                "kid": { "type": "string" },
+                "use": { "const": "sig" },
+                "alg": { "const": "EdDSA" }
+              }
+            }
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": ["error"],
+        "properties": {
+          "error": {
+            "type": "object",
+            "required": ["code", "message"],
+            "properties": {
+              "code": { "type": "string" },
+              "message": { "type": "string" },
+              "fields": { "type": "object", "additionalProperties": { "type": "string" } },
+              "requestId": { "type": "string" }
+            }
+          }
+        }
+      }
+    }
+  }
+}

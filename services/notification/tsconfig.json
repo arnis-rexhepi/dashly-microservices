@@ -1,0 +1,8 @@
+{
+  "extends": "@dashly/tsconfig/base.json",
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "dist"
+  },
+  "include": ["src", "test", "vitest.config.ts", "drizzle.config.ts"]
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dashly.dev/events/payment.succeeded.v1.json",
+  "title": "PaymentSucceededV1",
+  "x-kind": "event",
+  "x-producer": "payment",
+  "x-consumers": ["order", "notification"],
+  "type": "object",
+  "required": ["paymentId", "orderId", "customerId", "amount", "currency", "provider"],
+  "properties": {
+    "paymentId": {
+      "$ref": "../common.json#/$defs/Uuid"
+    },
+    "orderId": {
+      "$ref": "../common.json#/$defs/Uuid"
+    },
+    "customerId": {
+      "$ref": "../common.json#/$defs/Uuid"
+    },
+    "amount": {
+      "$ref": "../common.json#/$defs/MinorAmount"
+    },
+    "currency": {
+      "$ref": "../common.json#/$defs/Currency"
+    },
+    "provider": {
+      "type": "string",
+      "enum": ["stripe", "fake"]
+    }
+  },
+  "description": "The customer paid for the order."
+}

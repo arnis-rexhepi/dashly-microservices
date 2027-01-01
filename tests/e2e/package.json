@@ -1,0 +1,22 @@
+{
+  "name": "@dashly/e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "End-to-end test of the whole order flow against a running stack",
+  "type": "module",
+  "scripts": {
+    "e2e": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint ."
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@dashly/contracts": "workspace:*",
+    "@dashly/eslint-config": "workspace:*",
+    "@dashly/tsconfig": "workspace:*",
+    "@types/node": "catalog:",
+    "eslint": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

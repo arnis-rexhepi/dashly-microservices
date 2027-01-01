@@ -1,0 +1,2144 @@
+{
+  "restaurants": [
+    {
+      "id": "c423779e-d126-5cfc-81f8-ff91eb3841c2",
+      "ownerId": "a36cf241-4df8-53c3-9b3d-7c1036e3ca77",
+      "slug": "qebaptore-te-sheshi",
+      "name": "Qebaptore te Sheshi",
+      "description": "Charcoal qebapa and pleskavicë a few steps from the square, served with warm pitalka and kajmak.",
+      "cuisines": [
+        "albanian",
+        "grill"
+      ],
+      "address": {
+        "line": "Rr. Garibaldi 8, Prishtinë",
+        "location": {
+          "lat": 42.6608,
+          "lng": 21.1641
+        }
+      },
+      "priceLevel": 1,
+      "coverColor": "#7A2E1E",
+      "imageUrl": "/images/restaurants/qebaptore-te-sheshi.jpg",
+      "deliveryFee": 100,
+      "minOrder": 500,
+      "prepTimeMinutes": 20,
+      "rating": 4.7,
+      "ratingCount": 1842,
+      "openingHours": [
+        {
+          "day": 1,
+          "open": "09:00",
+          "close": "23:00"
+        },
+        {
+          "day": 2,
+          "open": "09:00",
+          "close": "23:00"
+        },
+        {
+          "day": 3,
+          "open": "09:00",
+          "close": "23:00"
+        },
+        {
+          "day": 4,
+          "open": "09:00",
+          "close": "23:00"
+        },
+        {
+          "day": 5,
+          "open": "09:00",
+          "close": "00:00"
+        },
+        {
+          "day": 6,
+          "open": "09:00",
+          "close": "00:00"
+        },
+        {
+          "day": 0,
+          "open": "09:00",
+          "close": "23:00"
+        }
+      ],
+      "menu": [
+        {
+          "id": "59a053fc-1570-5913-8840-4a9803639e57",
+          "name": "From the grill",
+          "items": [
+            {
+              "id": "5a0ce8fc-5d5c-5599-a880-7e3be4c7f883",
+              "name": "Qebapa, 10 pieces",
+              "description": "Minced beef, pitalka, chopped onion and kajmak",
+              "price": 400,
+              "tags": [
+                "popular"
+              ],
+              "imageUrl": "/images/dishes/qebaptore-te-sheshi/qebapa-10-pieces.jpg"
+            },
+            {
+              "id": "46a93526-e948-5cea-86b1-f4130cd642ff",
+              "name": "Qebapa, 5 pieces",
+              "description": "Minced beef, pitalka and chopped onion",
+              "price": 250,
+              "tags": [],
+              "imageUrl": "/images/dishes/qebaptore-te-sheshi/qebapa-5-pieces.jpg"
+            },
+            {
+              "id": "827b4991-59e2-5fc7-8c41-211e217521a4",
+              "name": "Pleskavicë",
+              "description": "Beef patty in pitalka with onion and ajvar",
+              "price": 350,
+              "tags": [
+                "popular"
+              ],
+              "imageUrl": "/images/dishes/qebaptore-te-sheshi/pleskavice.jpg"
+            },
+            {
+              "id": "fe03e58b-e743-57ad-9a78-bfb1a6e74683",
+              "name": "Suxhuk i Kosovës",
+              "description": "Grilled beef sausage with fries and salad",
+              "price": 450,
+              "tags": [],
+              "imageUrl": "/images/dishes/qebaptore-te-sheshi/suxhuk-i-kosoves.jpg"
+            },
+            {
+              "id": "581c9653-1020-5aa3-bb20-0eb0e1ffc968",
+              "name": "Shishqebap pule",
+              "description": "Chicken skewers with peppers and yoghurt sauce",
+              "price": 500,
+              "tags": [],
+              "imageUrl": "/images/dishes/qebaptore-te-sheshi/shishqebap-pule.jpg"
+            },
+            {
+              "id": "008cf079-57a2-5b94-9fae-a18675d4863f",
+              "name": "Mixed grill for two",
+              "description": "Qebapa, pleskavicë, suxhuk, chicken skewers and fries",
+              "price": 1400,
+              "tags": [],
+              "imageUrl": "/images/dishes/qebaptore-te-sheshi/mixed-grill-for-two.jpg"
+            }
+          ]
+        },
+        {
+          "id": "e70cf4f2-f256-5c89-a6ca-fe535e3417de",
+          "name": "Sides and drinks",
+          "items": [
+            {
+              "id": "3e794269-941f-5239-a0cf-2f0ee2d9d99e",
+              "name": "Patate të skuqura",
+              "description": "Hand-cut fries",
+              "price": 150,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/qebaptore-te-sheshi/patate-te-skuqura.jpg"
+            },
+            {
+              "id": "c39da0db-5c06-534b-be3c-245d7821e400",
+              "name": "Sallatë shope",
+              "description": "Tomato, cucumber, onion and grated white cheese",
+              "price": 250,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/qebaptore-te-sheshi/sallate-shope.jpg"
+            },
+            {
+              "id": "f018fe7e-2421-5b84-b8ef-137ce4be0fb6",
+              "name": "Kajmak",
+              "description": "A generous spoonful of aged cream",
+              "price": 100,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/qebaptore-te-sheshi/kajmak.jpg"
+            },
+            {
+              "id": "bd4f0ce0-ca5a-53ba-8482-97d5f46f9ff4",
+              "name": "Ajvar",
+              "description": "Roasted red pepper relish",
+              "price": 100,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/qebaptore-te-sheshi/ajvar.jpg"
+            },
+            {
+              "id": "d28920f6-5516-53ff-b85e-4d4f96901eca",
+              "name": "Dhallë",
+              "description": "Cold yoghurt drink, 0.33 l",
+              "price": 100,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/qebaptore-te-sheshi/dhalle.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "6cc080d5-9af9-5114-a241-3c1b865cba03",
+      "ownerId": "87158de7-3285-5e74-94b8-5d13874c81e1",
+      "slug": "furra-agimi",
+      "name": "Furra Agimi",
+      "description": "Byrek out of the oven every morning from six, plus pite, kifle and the best makiato on the street.",
+      "cuisines": [
+        "bakery",
+        "breakfast"
+      ],
+      "address": {
+        "line": "Rr. Agim Ramadani 45, Prishtinë",
+        "location": {
+          "lat": 42.6638,
+          "lng": 21.1664
+        }
+      },
+      "priceLevel": 1,
+      "coverColor": "#C98A2E",
+      "imageUrl": "/images/restaurants/furra-agimi.jpg",
+      "deliveryFee": 80,
+      "minOrder": 300,
+      "prepTimeMinutes": 10,
+      "rating": 4.8,
+      "ratingCount": 2310,
+      "openingHours": [
+        {
+          "day": 1,
+          "open": "06:00",
+          "close": "15:00"
+        },
+        {
+          "day": 2,
+          "open": "06:00",
+          "close": "15:00"
+        },
+        {
+          "day": 3,
+          "open": "06:00",
+          "close": "15:00"
+        },
+        {
+          "day": 4,
+          "open": "06:00",
+          "close": "15:00"
+        },
+        {
+          "day": 5,
+          "open": "06:00",
+          "close": "15:00"
+        },
+        {
+          "day": 6,
+          "open": "06:00",
+          "close": "15:00"
+        },
+        {
+          "day": 0,
+          "open": "06:00",
+          "close": "15:00"
+        }
+      ],
+      "menu": [
+        {
+          "id": "83710efa-2fe2-53c2-bd95-e6279d0d1233",
+          "name": "Byrek and pite",
+          "items": [
+            {
+              "id": "de43ec00-9000-5440-8a4d-9b027d0ef9ae",
+              "name": "Byrek me mish",
+              "description": "Flaky pastry filled with minced beef",
+              "price": 150,
+              "tags": [
+                "popular"
+              ],
+              "imageUrl": "/images/dishes/furra-agimi/byrek-me-mish.jpg"
+            },
+            {
+              "id": "bd6ce891-d816-56b3-aaa8-639ab4ab0c4c",
+              "name": "Byrek me djathë",
+              "description": "Flaky pastry filled with white cheese",
+              "price": 130,
+              "tags": [
+                "popular",
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/furra-agimi/byrek-me-djathe.jpg"
+            },
+            {
+              "id": "06d38a13-7e29-5182-a14a-28a530d7ff7a",
+              "name": "Byrek me spinaq",
+              "description": "Spinach and cheese",
+              "price": 130,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/furra-agimi/byrek-me-spinaq.jpg"
+            },
+            {
+              "id": "946e0e62-aeec-56b0-8e11-5dcb7ebc59e1",
+              "name": "Pite me kungull",
+              "description": "Sweet pumpkin pie with cinnamon",
+              "price": 150,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/furra-agimi/pite-me-kungull.jpg"
+            },
+            {
+              "id": "ecc9fa57-c1a1-57d9-8e03-14b01948ed98",
+              "name": "Kifle me djathë, 6 pieces",
+              "description": "Soft rolls with cheese",
+              "price": 120,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/furra-agimi/kifle-me-djathe-6-pieces.jpg"
+            }
+          ]
+        },
+        {
+          "id": "e728bc6c-b0e2-5e8e-8284-e38cf74139c3",
+          "name": "Drinks",
+          "items": [
+            {
+              "id": "5f706bd9-0c31-5231-b3b5-335907cbc788",
+              "name": "Makiato",
+              "description": "Espresso with steamed milk, Prishtina style",
+              "price": 100,
+              "tags": [
+                "popular",
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/furra-agimi/makiato.jpg"
+            },
+            {
+              "id": "e7fe8a06-c8e1-5ec5-8807-116860288545",
+              "name": "Kafe turke",
+              "description": "Turkish coffee with a cube of lokum",
+              "price": 100,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/furra-agimi/kafe-turke.jpg"
+            },
+            {
+              "id": "0571de8b-c4e9-591e-b35d-d484edf4ff95",
+              "name": "Dhallë",
+              "description": "Cold yoghurt drink, 0.33 l",
+              "price": 80,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/qebaptore-te-sheshi/dhalle.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "beba5991-9f77-5131-8f1a-5f6c6745b9cb",
+      "ownerId": "832c7c57-698b-5d9f-978d-b5909751ac85",
+      "slug": "forno-dardania",
+      "name": "Forno Dardania",
+      "description": "Neapolitan-style pizza from a wood-fired oven in Dardania, with fresh pasta on weekdays.",
+      "cuisines": [
+        "pizza",
+        "italian"
+      ],
+      "address": {
+        "line": "Rr. Rrustem Statovci 12, Prishtinë",
+        "location": {
+          "lat": 42.6493,
+          "lng": 21.1585
+        }
+      },
+      "priceLevel": 2,
+      "coverColor": "#2F5D50",
+      "imageUrl": "/images/restaurants/forno-dardania.jpg",
+      "deliveryFee": 150,
+      "minOrder": 800,
+      "prepTimeMinutes": 25,
+      "rating": 4.6,
+      "ratingCount": 964,
+      "openingHours": [
+        {
+          "day": 1,
+          "open": "11:00",
+          "close": "23:00"
+        },
+        {
+          "day": 2,
+          "open": "11:00",
+          "close": "23:00"
+        },
+        {
+          "day": 3,
+          "open": "11:00",
+          "close": "23:00"
+        },
+        {
+          "day": 4,
+          "open": "11:00",
+          "close": "23:00"
+        },
+        {
+          "day": 5,
+          "open": "11:00",
+          "close": "23:00"
+        },
+        {
+          "day": 6,
+          "open": "11:00",
+          "close": "23:00"
+        },
+        {
+          "day": 0,
+          "open": "11:00",
+          "close": "23:00"
+        }
+      ],
+      "menu": [
+        {
+          "id": "57604fa5-ee22-5510-851a-860bec36301d",
+          "name": "Pizza",
+          "items": [
+            {
+              "id": "74fcf586-95ce-5b40-9c32-afec1a717890",
+              "name": "Margherita",
+              "description": "Tomato, mozzarella, basil",
+              "price": 550,
+              "tags": [
+                "popular",
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/forno-dardania/margherita.jpg"
+            },
+            {
+              "id": "13d68b93-ac82-5b7c-9517-5f636deddadc",
+              "name": "Diavola",
+              "description": "Tomato, mozzarella, spicy beef salami",
+              "price": 700,
+              "tags": [
+                "popular",
+                "spicy"
+              ],
+              "imageUrl": "/images/dishes/forno-dardania/diavola.jpg"
+            },
+            {
+              "id": "a4c843bc-3ab0-59ef-8ae9-4a69ef9f6ee2",
+              "name": "Capricciosa",
+              "description": "Tomato, mozzarella, chicken ham, mushrooms, olives",
+              "price": 750,
+              "tags": [],
+              "imageUrl": "/images/dishes/forno-dardania/capricciosa.jpg"
+            },
+            {
+              "id": "b220f6c0-78a4-5b47-a9ea-49d8d10fb8d5",
+              "name": "Quattro formaggi",
+              "description": "Mozzarella, gorgonzola, parmesan, kaçkavall",
+              "price": 750,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/forno-dardania/quattro-formaggi.jpg"
+            },
+            {
+              "id": "62184d80-1656-5b63-a75f-8e37c545fcf0",
+              "name": "Pizza Dardania",
+              "description": "Suxhuk, roasted peppers, kaçkavall and an egg",
+              "price": 800,
+              "tags": [],
+              "imageUrl": "/images/dishes/forno-dardania/pizza-dardania.jpg"
+            }
+          ]
+        },
+        {
+          "id": "cdd80286-af5c-5781-97af-f4aedccc3b8f",
+          "name": "Pasta and dessert",
+          "items": [
+            {
+              "id": "012fc45c-2b91-541b-a066-d8f27784a4e6",
+              "name": "Spaghetti carbonara",
+              "description": "Egg yolk, parmesan, smoked beef",
+              "price": 650,
+              "tags": [],
+              "imageUrl": "/images/dishes/forno-dardania/spaghetti-carbonara.jpg"
+            },
+            {
+              "id": "ba3c95b2-99fe-5744-8f99-28be964e7322",
+              "name": "Penne arrabbiata",
+              "description": "Tomato, garlic and chilli",
+              "price": 550,
+              "tags": [
+                "vegetarian",
+                "spicy"
+              ],
+              "imageUrl": "/images/dishes/forno-dardania/penne-arrabbiata.jpg"
+            },
+            {
+              "id": "a19f5f79-9115-57c0-85f0-5677713176b1",
+              "name": "Tiramisu",
+              "description": "Made in the morning, gone by evening",
+              "price": 350,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/forno-dardania/tiramisu.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "80e023df-3257-5fb1-b85b-989a7852be0a",
+      "ownerId": "e543620a-c80e-535e-a6aa-b8070a814c2b",
+      "slug": "zgara-27",
+      "name": "Zgara 27",
+      "description": "Late-night grill on Luan Haradinaj, open around the clock. The pleskavicë is the size of the plate.",
+      "cuisines": [
+        "grill",
+        "burgers",
+        "albanian"
+      ],
+      "address": {
+        "line": "Rr. Luan Haradinaj 27, Prishtinë",
+        "location": {
+          "lat": 42.6627,
+          "lng": 21.1593
+        }
+      },
+      "priceLevel": 1,
+      "coverColor": "#3E4A2F",
+      "imageUrl": "/images/restaurants/zgara-27.jpg",
+      "deliveryFee": 100,
+      "minOrder": 500,
+      "prepTimeMinutes": 15,
+      "rating": 4.5,
+      "ratingCount": 1520,
+      "openingHours": [
+        {
+          "day": 1,
+          "open": "00:00",
+          "close": "24:00"
+        },
+        {
+          "day": 2,
+          "open": "00:00",
+          "close": "24:00"
+        },
+        {
+          "day": 3,
+          "open": "00:00",
+          "close": "24:00"
+        },
+        {
+          "day": 4,
+          "open": "00:00",
+          "close": "24:00"
+        },
+        {
+          "day": 5,
+          "open": "00:00",
+          "close": "24:00"
+        },
+        {
+          "day": 6,
+          "open": "00:00",
+          "close": "24:00"
+        },
+        {
+          "day": 0,
+          "open": "00:00",
+          "close": "24:00"
+        }
+      ],
+      "menu": [
+        {
+          "id": "ccb404c0-c2f4-5cfd-9a7b-7b5cefa55041",
+          "name": "Grill",
+          "items": [
+            {
+              "id": "235015ed-607a-522f-9236-ccd19cd480ba",
+              "name": "Pleskavicë 300 g",
+              "description": "In pitalka with onion and ajvar",
+              "price": 400,
+              "tags": [
+                "popular"
+              ],
+              "imageUrl": "/images/dishes/zgara-27/pleskavice-300-g.jpg"
+            },
+            {
+              "id": "6994fbce-8884-5391-89b3-d006fe4319ed",
+              "name": "Qebapa, 5 pieces",
+              "description": "In pitalka with onion",
+              "price": 300,
+              "tags": [],
+              "imageUrl": "/images/dishes/qebaptore-te-sheshi/qebapa-5-pieces.jpg"
+            },
+            {
+              "id": "ec395cb1-2541-5c03-a5d3-be6ad736ca57",
+              "name": "Pleskavicë e mbushur",
+              "description": "Stuffed with kaçkavall and smoked beef",
+              "price": 500,
+              "tags": [],
+              "imageUrl": "/images/dishes/zgara-27/pleskavice-e-mbushur.jpg"
+            },
+            {
+              "id": "e06d2f15-e765-5764-bfb7-b06fc905b7b3",
+              "name": "Burger 27",
+              "description": "Double beef, cheddar, pickles and house sauce",
+              "price": 550,
+              "tags": [
+                "popular"
+              ],
+              "imageUrl": "/images/dishes/zgara-27/burger-27.jpg"
+            }
+          ]
+        },
+        {
+          "id": "1a1274a5-b741-52e2-b131-71ddbc7d0f99",
+          "name": "Extras",
+          "items": [
+            {
+              "id": "d1fa2796-4d69-5927-995c-23a5c7df7366",
+              "name": "Patate të skuqura",
+              "description": "Fries with salt and paprika",
+              "price": 150,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/zgara-27/patate-te-skuqura.jpg"
+            },
+            {
+              "id": "0194c72c-c385-53ca-a8df-056fc73d9b47",
+              "name": "Sallatë e freskët",
+              "description": "Tomato, cucumber and peppers",
+              "price": 200,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/zgara-27/sallate-e-fresket.jpg"
+            },
+            {
+              "id": "cdd42f65-a351-5f51-b312-aad8865316c4",
+              "name": "Coca-Cola 0.33 l",
+              "description": "Cold from the fridge",
+              "price": 100,
+              "tags": [],
+              "imageUrl": "/images/dishes/zgara-27/coca-cola-0-33-l.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b1ba5d6e-62cb-5704-b2fe-3fd10de8ad34",
+      "ownerId": "d0efc93f-84ca-5ab9-a045-2da6cdbbec3d",
+      "slug": "sushi-koji",
+      "name": "Sushi Koji",
+      "description": "Nigiri, rolls and ramen made to order by a chef trained in Tokyo.",
+      "cuisines": [
+        "japanese",
+        "sushi"
+      ],
+      "address": {
+        "line": "Bulevardi Bill Klinton 5, Prishtinë",
+        "location": {
+          "lat": 42.6553,
+          "lng": 21.1525
+        }
+      },
+      "priceLevel": 3,
+      "coverColor": "#1F2A44",
+      "imageUrl": "/images/restaurants/sushi-koji.jpg",
+      "deliveryFee": 200,
+      "minOrder": 1200,
+      "prepTimeMinutes": 30,
+      "rating": 4.8,
+      "ratingCount": 731,
+      "openingHours": [
+        {
+          "day": 2,
+          "open": "12:00",
+          "close": "23:00"
+        },
+        {
+          "day": 3,
+          "open": "12:00",
+          "close": "23:00"
+        },
+        {
+          "day": 4,
+          "open": "12:00",
+          "close": "23:00"
+        },
+        {
+          "day": 5,
+          "open": "12:00",
+          "close": "23:00"
+        },
+        {
+          "day": 6,
+          "open": "12:00",
+          "close": "23:00"
+        },
+        {
+          "day": 0,
+          "open": "12:00",
+          "close": "23:00"
+        }
+      ],
+      "menu": [
+        {
+          "id": "1bfc3d11-1dce-55f1-ab17-f291dc26e45b",
+          "name": "Rolls",
+          "items": [
+            {
+              "id": "baefc1d8-423f-50d4-90b9-8e8ca40d2dc2",
+              "name": "California roll, 8 pieces",
+              "description": "Crab, avocado, cucumber, sesame",
+              "price": 850,
+              "tags": [],
+              "imageUrl": "/images/dishes/sushi-koji/california-roll-8-pieces.jpg"
+            },
+            {
+              "id": "5c976c0d-f8e6-55f1-8164-b64e22fa6573",
+              "name": "Spicy tuna roll, 8 pieces",
+              "description": "Tuna, chilli mayo, spring onion",
+              "price": 950,
+              "tags": [
+                "popular",
+                "spicy"
+              ],
+              "imageUrl": "/images/dishes/sushi-koji/spicy-tuna-roll-8-pieces.jpg"
+            },
+            {
+              "id": "5b3c1072-cfbb-5b38-8085-492a26d2e831",
+              "name": "Salmon avocado roll, 8 pieces",
+              "description": "Salmon, avocado, cream cheese",
+              "price": 900,
+              "tags": [
+                "popular"
+              ],
+              "imageUrl": "/images/dishes/sushi-koji/salmon-avocado-roll-8-pieces.jpg"
+            },
+            {
+              "id": "faaf71fe-4a44-5f2b-9f89-20e6abf4a1c3",
+              "name": "Veggie roll, 8 pieces",
+              "description": "Avocado, cucumber, pickled radish",
+              "price": 700,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/sushi-koji/veggie-roll-8-pieces.jpg"
+            }
+          ]
+        },
+        {
+          "id": "ef23dccd-e8b7-5df4-a022-0fd9c65136d4",
+          "name": "Nigiri and bowls",
+          "items": [
+            {
+              "id": "af38cdb3-a907-5b5e-8059-b062923d24e8",
+              "name": "Salmon nigiri, 2 pieces",
+              "description": "Hand-pressed rice and fresh salmon",
+              "price": 450,
+              "tags": [],
+              "imageUrl": "/images/dishes/sushi-koji/salmon-nigiri-2-pieces.jpg"
+            },
+            {
+              "id": "be80e790-573c-5bef-98ae-a331e26279c8",
+              "name": "Miso soup",
+              "description": "Tofu, wakame, spring onion",
+              "price": 300,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/sushi-koji/miso-soup.jpg"
+            },
+            {
+              "id": "2fc2cbb8-9d8b-5f68-9fe5-541eadfbf0bf",
+              "name": "Chicken ramen",
+              "description": "Rich chicken broth, noodles, egg, nori",
+              "price": 1100,
+              "tags": [],
+              "imageUrl": "/images/dishes/sushi-koji/chicken-ramen.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "667ec4aa-02f8-5848-a57f-160eb0875523",
+      "ownerId": "7c6141bc-30e2-50e3-9925-5df4920ac0d3",
+      "slug": "wok-street",
+      "name": "Wok Street",
+      "description": "Noodles and rice tossed in a flaming wok, ready in ten minutes.",
+      "cuisines": [
+        "asian",
+        "chinese"
+      ],
+      "address": {
+        "line": "Rr. Rexhep Luci 9, Prishtinë",
+        "location": {
+          "lat": 42.6598,
+          "lng": 21.1579
+        }
+      },
+      "priceLevel": 1,
+      "coverColor": "#A23B2A",
+      "imageUrl": "/images/restaurants/wok-street.jpg",
+      "deliveryFee": 120,
+      "minOrder": 600,
+      "prepTimeMinutes": 15,
+      "rating": 4.4,
+      "ratingCount": 1120,
+      "openingHours": [
+        {
+          "day": 1,
+          "open": "11:00",
+          "close": "23:30"
+        },
+        {
+          "day": 2,
+          "open": "11:00",
+          "close": "23:30"
+        },
+        {
+          "day": 3,
+          "open": "11:00",
+          "close": "23:30"
+        },
+        {
+          "day": 4,
+          "open": "11:00",
+          "close": "23:30"
+        },
+        {
+          "day": 5,
+          "open": "11:00",
+          "close": "23:30"
+        },
+        {
+          "day": 6,
+          "open": "11:00",
+          "close": "23:30"
+        },
+        {
+          "day": 0,
+          "open": "11:00",
+          "close": "23:30"
+        }
+      ],
+      "menu": [
+        {
+          "id": "5a1b4042-53b2-50be-adc3-1935c0bcd6d0",
+          "name": "Wok",
+          "items": [
+            {
+              "id": "b5a8dedc-90fd-5ba7-bdae-012305e35cbf",
+              "name": "Chicken chow mein",
+              "description": "Egg noodles, chicken, cabbage, soy",
+              "price": 550,
+              "tags": [
+                "popular"
+              ],
+              "imageUrl": "/images/dishes/wok-street/chicken-chow-mein.jpg"
+            },
+            {
+              "id": "3b151e4a-44b5-5b4c-ada0-7055f4f12e63",
+              "name": "Beef in black bean sauce",
+              "description": "Beef, peppers, onion, jasmine rice",
+              "price": 700,
+              "tags": [],
+              "imageUrl": "/images/dishes/wok-street/beef-in-black-bean-sauce.jpg"
+            },
+            {
+              "id": "d1049692-bf02-5a12-991b-f880e32b87f4",
+              "name": "Kung pao chicken",
+              "description": "Chicken, peanuts, dried chilli, rice",
+              "price": 650,
+              "tags": [
+                "spicy"
+              ],
+              "imageUrl": "/images/dishes/wok-street/kung-pao-chicken.jpg"
+            },
+            {
+              "id": "2fe586b5-0ec7-55ed-9117-0bb8389ebf2d",
+              "name": "Sweet and sour chicken",
+              "description": "Crispy chicken, pineapple, peppers, rice",
+              "price": 600,
+              "tags": [],
+              "imageUrl": "/images/dishes/wok-street/sweet-and-sour-chicken.jpg"
+            },
+            {
+              "id": "b8c96404-d293-56ef-8205-dbfb07de925b",
+              "name": "Vegetable fried rice",
+              "description": "Egg, peas, carrot, spring onion",
+              "price": 450,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/wok-street/vegetable-fried-rice.jpg"
+            }
+          ]
+        },
+        {
+          "id": "8fdf2e1e-e9b8-591e-bc33-147b1be02c42",
+          "name": "Starters",
+          "items": [
+            {
+              "id": "c6839599-d86d-5dc4-970f-791b1cf5e5b7",
+              "name": "Spring rolls, 4 pieces",
+              "description": "With sweet chilli sauce",
+              "price": 300,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/wok-street/spring-rolls-4-pieces.jpg"
+            },
+            {
+              "id": "bfedb09a-c908-55e9-9407-9c07b302954a",
+              "name": "Hot and sour soup",
+              "description": "Mushrooms, tofu, egg ribbons",
+              "price": 300,
+              "tags": [
+                "vegetarian",
+                "spicy"
+              ],
+              "imageUrl": "/images/dishes/wok-street/hot-and-sour-soup.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b36cda3d-8d0a-57e6-8f17-0d8a5b6e4a36",
+      "ownerId": "c1a117de-6e7b-5f56-9ad3-c829ef6491bf",
+      "slug": "kopshti-i-gjelber",
+      "name": "Kopshti i Gjelbër",
+      "description": "Bowls, salads and fresh juices. Everything is vegan, nothing is boring.",
+      "cuisines": [
+        "healthy",
+        "salads",
+        "vegan"
+      ],
+      "address": {
+        "line": "Rr. Fehmi Agani 33, Prishtinë",
+        "location": {
+          "lat": 42.6577,
+          "lng": 21.1601
+        }
+      },
+      "priceLevel": 2,
+      "coverColor": "#3F6B3A",
+      "imageUrl": "/images/restaurants/kopshti-i-gjelber.jpg",
+      "deliveryFee": 120,
+      "minOrder": 600,
+      "prepTimeMinutes": 15,
+      "rating": 4.7,
+      "ratingCount": 688,
+      "openingHours": [
+        {
+          "day": 1,
+          "open": "08:00",
+          "close": "21:00"
+        },
+        {
+          "day": 2,
+          "open": "08:00",
+          "close": "21:00"
+        },
+        {
+          "day": 3,
+          "open": "08:00",
+          "close": "21:00"
+        },
+        {
+          "day": 4,
+          "open": "08:00",
+          "close": "21:00"
+        },
+        {
+          "day": 5,
+          "open": "08:00",
+          "close": "21:00"
+        },
+        {
+          "day": 6,
+          "open": "08:00",
+          "close": "21:00"
+        }
+      ],
+      "menu": [
+        {
+          "id": "bf6147a5-317a-5f35-a686-f887add3c384",
+          "name": "Bowls and salads",
+          "items": [
+            {
+              "id": "d359443b-9b53-5de3-83cb-1fc4b71576b2",
+              "name": "Falafel bowl",
+              "description": "Falafel, hummus, tabbouleh, pickled onion",
+              "price": 650,
+              "tags": [
+                "popular",
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/kopshti-i-gjelber/falafel-bowl.jpg"
+            },
+            {
+              "id": "68fdcadd-aab1-55d9-a872-f1cbfcb56741",
+              "name": "Buddha bowl",
+              "description": "Quinoa, roasted sweet potato, chickpeas, tahini",
+              "price": 700,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/kopshti-i-gjelber/buddha-bowl.jpg"
+            },
+            {
+              "id": "7e84b363-5f4a-5732-9c5b-6e68fb6af27c",
+              "name": "Roasted vegetable salad",
+              "description": "Seasonal vegetables, rocket, walnuts",
+              "price": 600,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/kopshti-i-gjelber/roasted-vegetable-salad.jpg"
+            },
+            {
+              "id": "39378c6b-cb6e-5e78-8737-96e2589c624e",
+              "name": "Hummus plate",
+              "description": "With warm pita and olives",
+              "price": 450,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/kopshti-i-gjelber/hummus-plate.jpg"
+            }
+          ]
+        },
+        {
+          "id": "395bbcb6-af06-594d-b4ab-0f92455ddbdf",
+          "name": "Juices",
+          "items": [
+            {
+              "id": "ec864152-18fa-5004-9db2-a59a0fac5758",
+              "name": "Green juice",
+              "description": "Apple, spinach, cucumber, ginger",
+              "price": 350,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/kopshti-i-gjelber/green-juice.jpg"
+            },
+            {
+              "id": "8923ab41-c694-5a5e-8c78-9cd9c8b5e006",
+              "name": "Orange and carrot",
+              "description": "Freshly pressed, 0.4 l",
+              "price": 300,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/kopshti-i-gjelber/orange-and-carrot.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "661846fc-8215-5816-9fda-03482e2d2cb9",
+      "ownerId": "43fc1943-910b-5e7c-983b-9fb998e9d2cb",
+      "slug": "burger-bulevard",
+      "name": "Burger Bulevard",
+      "description": "Smash burgers with Kosovo beef, crinkle fries and thick milkshakes on Nëna Terezë.",
+      "cuisines": [
+        "burgers",
+        "american"
+      ],
+      "address": {
+        "line": "Bulevardi Nëna Terezë 21, Prishtinë",
+        "location": {
+          "lat": 42.6596,
+          "lng": 21.1615
+        }
+      },
+      "priceLevel": 2,
+      "coverColor": "#B5452B",
+      "imageUrl": "/images/restaurants/burger-bulevard.jpg",
+      "deliveryFee": 150,
+      "minOrder": 700,
+      "prepTimeMinutes": 20,
+      "rating": 4.6,
+      "ratingCount": 1405,
+      "openingHours": [
+        {
+          "day": 1,
+          "open": "11:00",
+          "close": "00:00"
+        },
+        {
+          "day": 2,
+          "open": "11:00",
+          "close": "00:00"
+        },
+        {
+          "day": 3,
+          "open": "11:00",
+          "close": "00:00"
+        },
+        {
+          "day": 4,
+          "open": "11:00",
+          "close": "00:00"
+        },
+        {
+          "day": 5,
+          "open": "11:00",
+          "close": "00:00"
+        },
+        {
+          "day": 6,
+          "open": "11:00",
+          "close": "00:00"
+        },
+        {
+          "day": 0,
+          "open": "11:00",
+          "close": "00:00"
+        }
+      ],
+      "menu": [
+        {
+          "id": "9468ee57-26dd-5d12-94bd-85ed4d6fb87c",
+          "name": "Burgers",
+          "items": [
+            {
+              "id": "99d2c456-8d52-5096-9643-96042548743d",
+              "name": "Classic smash",
+              "description": "Beef, cheddar, onion, pickles, burger sauce",
+              "price": 550,
+              "tags": [
+                "popular"
+              ],
+              "imageUrl": "/images/dishes/zgara-27/burger-27.jpg"
+            },
+            {
+              "id": "dc5669d3-3cd4-5313-b866-6e88327d8213",
+              "name": "Double cheese smash",
+              "description": "Two patties, double cheddar",
+              "price": 750,
+              "tags": [
+                "popular"
+              ],
+              "imageUrl": "/images/dishes/burger-bulevard/double-cheese-smash.jpg"
+            },
+            {
+              "id": "fb0e83f0-cbd1-5568-98d6-e22adb8906d2",
+              "name": "Spicy chicken burger",
+              "description": "Crispy chicken, jalapeños, chipotle mayo",
+              "price": 600,
+              "tags": [
+                "spicy"
+              ],
+              "imageUrl": "/images/dishes/burger-bulevard/spicy-chicken-burger.jpg"
+            },
+            {
+              "id": "4d08d9c0-ef70-532e-8b99-610f34ee646e",
+              "name": "Mushroom burger",
+              "description": "Grilled portobello, halloumi, rocket",
+              "price": 600,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/burger-bulevard/mushroom-burger.jpg"
+            }
+          ]
+        },
+        {
+          "id": "dc42e764-bbca-5f30-b946-671700bac033",
+          "name": "Sides and shakes",
+          "items": [
+            {
+              "id": "959ed6b6-e312-575e-a436-59c6bba2271c",
+              "name": "Crinkle fries",
+              "description": "With smoked paprika salt",
+              "price": 200,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/burger-bulevard/crinkle-fries.jpg"
+            },
+            {
+              "id": "ca1a0139-6f27-504e-ac98-34400e090cd5",
+              "name": "Chocolate milkshake",
+              "description": "Thick enough for a spoon",
+              "price": 300,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/burger-bulevard/chocolate-milkshake.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "e5fa0131-242f-5452-945f-cc987588ee19",
+      "ownerId": "c114d43b-4645-5ab8-b147-30a0fd0f206f",
+      "slug": "kalimera",
+      "name": "Kalimera",
+      "description": "Gyros, souvlaki and Greek salads, like a summer evening by the sea.",
+      "cuisines": [
+        "greek",
+        "mediterranean"
+      ],
+      "address": {
+        "line": "Rr. Ilir Konushevci 14, Prishtinë",
+        "location": {
+          "lat": 42.6546,
+          "lng": 21.1662
+        }
+      },
+      "priceLevel": 2,
+      "coverColor": "#2C5C8A",
+      "imageUrl": "/images/restaurants/kalimera.jpg",
+      "deliveryFee": 150,
+      "minOrder": 700,
+      "prepTimeMinutes": 20,
+      "rating": 4.5,
+      "ratingCount": 812,
+      "openingHours": [
+        {
+          "day": 1,
+          "open": "11:00",
+          "close": "23:00"
+        },
+        {
+          "day": 2,
+          "open": "11:00",
+          "close": "23:00"
+        },
+        {
+          "day": 3,
+          "open": "11:00",
+          "close": "23:00"
+        },
+        {
+          "day": 4,
+          "open": "11:00",
+          "close": "23:00"
+        },
+        {
+          "day": 5,
+          "open": "11:00",
+          "close": "23:00"
+        },
+        {
+          "day": 6,
+          "open": "11:00",
+          "close": "23:00"
+        },
+        {
+          "day": 0,
+          "open": "11:00",
+          "close": "23:00"
+        }
+      ],
+      "menu": [
+        {
+          "id": "a181ed55-5ddd-5326-a597-b3aefdb7c7f8",
+          "name": "Mains",
+          "items": [
+            {
+              "id": "151c2cf7-f5cf-5adc-ab72-81c6e6a1a2d7",
+              "name": "Chicken gyros pita",
+              "description": "Chicken, tzatziki, tomato, onion, fries",
+              "price": 400,
+              "tags": [
+                "popular"
+              ],
+              "imageUrl": "/images/dishes/kalimera/chicken-gyros-pita.jpg"
+            },
+            {
+              "id": "681c7689-2161-59d5-acea-bd764e4c24e2",
+              "name": "Beef souvlaki plate",
+              "description": "Two skewers, pita, salad, tzatziki",
+              "price": 800,
+              "tags": [],
+              "imageUrl": "/images/dishes/kalimera/beef-souvlaki-plate.jpg"
+            },
+            {
+              "id": "c357cee3-37bd-597d-a408-feae08cc1a77",
+              "name": "Moussaka",
+              "description": "Aubergine, minced beef, béchamel",
+              "price": 750,
+              "tags": [],
+              "imageUrl": "/images/dishes/kalimera/moussaka.jpg"
+            }
+          ]
+        },
+        {
+          "id": "e58f7dfe-e01b-5dc0-983e-73c24923b639",
+          "name": "Salads and sweets",
+          "items": [
+            {
+              "id": "9765fd10-0266-52b9-871c-0bc4c83d9035",
+              "name": "Greek salad",
+              "description": "Tomato, cucumber, olives, feta",
+              "price": 450,
+              "tags": [
+                "popular",
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/kalimera/greek-salad.jpg"
+            },
+            {
+              "id": "30723455-f9fd-550c-a776-63f34b73ffbe",
+              "name": "Tzatziki with pita",
+              "description": "Yoghurt, cucumber, garlic, dill",
+              "price": 300,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/kalimera/tzatziki-with-pita.jpg"
+            },
+            {
+              "id": "5403b927-002b-5aa3-988b-4f5a88a64c18",
+              "name": "Baklava",
+              "description": "Walnuts and honey syrup",
+              "price": 250,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/kalimera/baklava.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "0fed0de1-4240-50e9-800d-3f14ae687662",
+      "ownerId": "81bdd4c6-2998-59ee-a369-f30997fcc3b9",
+      "slug": "baan-thai",
+      "name": "Baan Thai",
+      "description": "Green curry, pad thai and tom yum with Thai herbs, as spicy as you dare.",
+      "cuisines": [
+        "thai",
+        "asian"
+      ],
+      "address": {
+        "line": "Rr. Xhorxh Bush 18, Prishtinë",
+        "location": {
+          "lat": 42.6583,
+          "lng": 21.1645
+        }
+      },
+      "priceLevel": 3,
+      "coverColor": "#6B3A7A",
+      "imageUrl": "/images/restaurants/baan-thai.jpg",
+      "deliveryFee": 180,
+      "minOrder": 1000,
+      "prepTimeMinutes": 25,
+      "rating": 4.7,
+      "ratingCount": 540,
+      "openingHours": [
+        {
+          "day": 1,
+          "open": "12:00",
+          "close": "22:30"
+        },
+        {
+          "day": 2,
+          "open": "12:00",
+          "close": "22:30"
+        },
+        {
+          "day": 3,
+          "open": "12:00",
+          "close": "22:30"
+        },
+        {
+          "day": 4,
+          "open": "12:00",
+          "close": "22:30"
+        },
+        {
+          "day": 5,
+          "open": "12:00",
+          "close": "22:30"
+        },
+        {
+          "day": 6,
+          "open": "12:00",
+          "close": "22:30"
+        },
+        {
+          "day": 0,
+          "open": "12:00",
+          "close": "22:30"
+        }
+      ],
+      "menu": [
+        {
+          "id": "3a9bd170-7fcd-5111-8ae5-13fcb2c27f94",
+          "name": "Curries and noodles",
+          "items": [
+            {
+              "id": "f93156a7-5ee0-5bc6-be62-9a01a51c8ca1",
+              "name": "Pad thai with chicken",
+              "description": "Rice noodles, tamarind, peanuts, lime",
+              "price": 850,
+              "tags": [
+                "popular"
+              ],
+              "imageUrl": "/images/dishes/baan-thai/pad-thai-with-chicken.jpg"
+            },
+            {
+              "id": "fd790ec3-de21-5c2f-a635-7d1862046d32",
+              "name": "Green curry with chicken",
+              "description": "Coconut milk, Thai basil, aubergine, rice",
+              "price": 900,
+              "tags": [
+                "popular",
+                "spicy"
+              ],
+              "imageUrl": "/images/dishes/baan-thai/green-curry-with-chicken.jpg"
+            },
+            {
+              "id": "958dd310-e788-59c6-8b8b-eb3a1fb38e8c",
+              "name": "Tofu massaman curry",
+              "description": "Potatoes, peanuts, rice",
+              "price": 800,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/baan-thai/tofu-massaman-curry.jpg"
+            }
+          ]
+        },
+        {
+          "id": "5aa02bce-de3c-5d5f-81a4-443203818783",
+          "name": "Soups and dessert",
+          "items": [
+            {
+              "id": "068bfab9-1d88-5f5f-932a-626bd8b9f7cf",
+              "name": "Tom yum soup",
+              "description": "Prawns, lemongrass, galangal, chilli",
+              "price": 600,
+              "tags": [
+                "spicy"
+              ],
+              "imageUrl": "/images/dishes/baan-thai/tom-yum-soup.jpg"
+            },
+            {
+              "id": "3499e503-d3c4-5e66-956b-bb382c8dca89",
+              "name": "Mango sticky rice",
+              "description": "Sweet coconut rice and ripe mango",
+              "price": 450,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/baan-thai/mango-sticky-rice.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2295c898-8a39-5d46-9776-f433b82eaa7d",
+      "ownerId": "08d1a740-9436-5081-be7d-385074aa8d5d",
+      "slug": "peshkatari",
+      "name": "Peshkatari",
+      "description": "Trout from Rugova and fish from the Adriatic, grilled simply with lemon and olive oil.",
+      "cuisines": [
+        "fish",
+        "albanian"
+      ],
+      "address": {
+        "line": "Rr. Lidhja e Pejës 40, Prishtinë",
+        "location": {
+          "lat": 42.6681,
+          "lng": 21.1497
+        }
+      },
+      "priceLevel": 3,
+      "coverColor": "#24566B",
+      "imageUrl": "/images/restaurants/peshkatari.jpg",
+      "deliveryFee": 200,
+      "minOrder": 1200,
+      "prepTimeMinutes": 30,
+      "rating": 4.6,
+      "ratingCount": 433,
+      "openingHours": [
+        {
+          "day": 1,
+          "open": "12:00",
+          "close": "23:00"
+        },
+        {
+          "day": 2,
+          "open": "12:00",
+          "close": "23:00"
+        },
+        {
+          "day": 3,
+          "open": "12:00",
+          "close": "23:00"
+        },
+        {
+          "day": 4,
+          "open": "12:00",
+          "close": "23:00"
+        },
+        {
+          "day": 5,
+          "open": "12:00",
+          "close": "23:00"
+        },
+        {
+          "day": 6,
+          "open": "12:00",
+          "close": "23:00"
+        },
+        {
+          "day": 0,
+          "open": "12:00",
+          "close": "23:00"
+        }
+      ],
+      "menu": [
+        {
+          "id": "eb61affe-7590-59cb-9641-e46ef2b1fb4d",
+          "name": "Fish",
+          "items": [
+            {
+              "id": "423dff80-2699-5bda-84be-0ea2ddf48e60",
+              "name": "Troftë e Rugovës",
+              "description": "Whole grilled trout with lemon",
+              "price": 900,
+              "tags": [
+                "popular"
+              ],
+              "imageUrl": "/images/dishes/peshkatari/trofte-e-rugoves.jpg"
+            },
+            {
+              "id": "3a6b8d35-19c7-59cb-8fd8-b6aba96427c5",
+              "name": "Levrek",
+              "description": "Grilled sea bass with olive oil and herbs",
+              "price": 1400,
+              "tags": [],
+              "imageUrl": "/images/dishes/peshkatari/levrek.jpg"
+            },
+            {
+              "id": "4d0f5a2f-3822-53fb-8ab1-8830b1bf6d0d",
+              "name": "Kallamarë të skuqur",
+              "description": "Fried calamari with tartar sauce",
+              "price": 1000,
+              "tags": [
+                "popular"
+              ],
+              "imageUrl": "/images/dishes/peshkatari/kallamare-te-skuqur.jpg"
+            },
+            {
+              "id": "1f82bbe5-473a-5aa2-bc57-83c64e7ecf45",
+              "name": "Fish soup",
+              "description": "Adriatic fish, tomato, parsley",
+              "price": 450,
+              "tags": [],
+              "imageUrl": "/images/dishes/peshkatari/fish-soup.jpg"
+            }
+          ]
+        },
+        {
+          "id": "f0cb9a18-7dd4-5ddd-9d82-f7b5e2a92ed4",
+          "name": "Sides",
+          "items": [
+            {
+              "id": "34abffa9-a44e-5396-bda7-b06c6cdc851a",
+              "name": "Patate me hudhër",
+              "description": "Boiled potatoes with garlic and parsley",
+              "price": 250,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/peshkatari/patate-me-hudher.jpg"
+            },
+            {
+              "id": "0aeeef6c-aefc-5027-9fc9-8c405b83db5c",
+              "name": "Sallatë e përzier",
+              "description": "Mixed seasonal salad",
+              "price": 250,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/peshkatari/sallate-e-perzier.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "78a4abfc-8ab8-5d39-9d9c-b272b96d81c2",
+      "ownerId": "46953bc7-c76f-5081-b21c-773afa3350d7",
+      "slug": "embelsira-dea",
+      "name": "Ëmbëlsira Dea",
+      "description": "Trileçe, baklava and cakes made every morning, for birthdays or just because.",
+      "cuisines": [
+        "desserts",
+        "bakery"
+      ],
+      "address": {
+        "line": "Rr. UÇK 50, Prishtinë",
+        "location": {
+          "lat": 42.6622,
+          "lng": 21.157
+        }
+      },
+      "priceLevel": 1,
+      "coverColor": "#A8466A",
+      "imageUrl": "/images/restaurants/embelsira-dea.jpg",
+      "deliveryFee": 100,
+      "minOrder": 400,
+      "prepTimeMinutes": 10,
+      "rating": 4.9,
+      "ratingCount": 1976,
+      "openingHours": [
+        {
+          "day": 1,
+          "open": "08:00",
+          "close": "22:00"
+        },
+        {
+          "day": 2,
+          "open": "08:00",
+          "close": "22:00"
+        },
+        {
+          "day": 3,
+          "open": "08:00",
+          "close": "22:00"
+        },
+        {
+          "day": 4,
+          "open": "08:00",
+          "close": "22:00"
+        },
+        {
+          "day": 5,
+          "open": "08:00",
+          "close": "22:00"
+        },
+        {
+          "day": 6,
+          "open": "08:00",
+          "close": "22:00"
+        },
+        {
+          "day": 0,
+          "open": "08:00",
+          "close": "22:00"
+        }
+      ],
+      "menu": [
+        {
+          "id": "f793c6b9-f173-5e5c-8fdc-40a97dfcf01d",
+          "name": "Sweets",
+          "items": [
+            {
+              "id": "b262ca5a-0c7e-5f33-b8de-f4b30358002f",
+              "name": "Trileçe",
+              "description": "Sponge soaked in three milks, caramel on top",
+              "price": 250,
+              "tags": [
+                "popular",
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/embelsira-dea/trilece.jpg"
+            },
+            {
+              "id": "0352b21a-4b58-5e9c-a9c0-b3e9d0e051f5",
+              "name": "Baklava, 3 pieces",
+              "description": "Walnuts, butter and syrup",
+              "price": 250,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/embelsira-dea/baklava-3-pieces.jpg"
+            },
+            {
+              "id": "b5395d34-bf45-5cdd-90ff-2339424de7ae",
+              "name": "Tullumba, 5 pieces",
+              "description": "Fried dough in lemon syrup",
+              "price": 200,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/embelsira-dea/tullumba-5-pieces.jpg"
+            },
+            {
+              "id": "38942ea4-d1b3-5d00-a251-b659db695ba1",
+              "name": "Sheqerpare, 4 pieces",
+              "description": "Soft semolina cookies in syrup",
+              "price": 200,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/embelsira-dea/sheqerpare-4-pieces.jpg"
+            },
+            {
+              "id": "e1b8bb65-04b5-5d09-845b-331b0468fd12",
+              "name": "Kadaif",
+              "description": "Shredded pastry with walnuts",
+              "price": 250,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/embelsira-dea/kadaif.jpg"
+            },
+            {
+              "id": "5a20ef40-46db-5e10-b21d-2ac703ce5a3e",
+              "name": "Chocolate cake",
+              "description": "A thick slice, dark chocolate ganache",
+              "price": 300,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/embelsira-dea/chocolate-cake.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a3ca8ff5-4b3b-5a70-9742-81dcb31ad713",
+      "ownerId": "fb89386a-d584-5a4e-b736-b8b418d02dfb",
+      "slug": "cantina-mati",
+      "name": "Cantina Mati",
+      "description": "Tacos, burritos and loaded nachos in Mati 1, with salsas made in-house every day.",
+      "cuisines": [
+        "mexican"
+      ],
+      "address": {
+        "line": "Rr. Muharrem Fejza 7, Prishtinë",
+        "location": {
+          "lat": 42.6531,
+          "lng": 21.1741
+        }
+      },
+      "priceLevel": 2,
+      "coverColor": "#C0582B",
+      "imageUrl": "/images/restaurants/cantina-mati.jpg",
+      "deliveryFee": 150,
+      "minOrder": 700,
+      "prepTimeMinutes": 20,
+      "rating": 4.4,
+      "ratingCount": 402,
+      "openingHours": [
+        {
+          "day": 1,
+          "open": "12:00",
+          "close": "23:00"
+        },
+        {
+          "day": 2,
+          "open": "12:00",
+          "close": "23:00"
+        },
+        {
+          "day": 3,
+          "open": "12:00",
+          "close": "23:00"
+        },
+        {
+          "day": 4,
+          "open": "12:00",
+          "close": "23:00"
+        },
+        {
+          "day": 5,
+          "open": "12:00",
+          "close": "23:00"
+        },
+        {
+          "day": 6,
+          "open": "12:00",
+          "close": "23:00"
+        },
+        {
+          "day": 0,
+          "open": "12:00",
+          "close": "23:00"
+        }
+      ],
+      "menu": [
+        {
+          "id": "326b1090-be5a-54f8-9a52-f8d7807e15c3",
+          "name": "Tacos and burritos",
+          "items": [
+            {
+              "id": "fd27f780-9145-5576-b8f9-c7d2398a2d65",
+              "name": "Beef burrito",
+              "description": "Slow-cooked beef, rice, beans, salsa roja",
+              "price": 700,
+              "tags": [
+                "popular"
+              ],
+              "imageUrl": "/images/dishes/cantina-mati/beef-burrito.jpg"
+            },
+            {
+              "id": "aabd23b9-68ca-5317-ba4f-8f4b849c20a5",
+              "name": "Chicken tacos, 3 pieces",
+              "description": "Chipotle chicken, pickled onion, coriander",
+              "price": 650,
+              "tags": [
+                "popular",
+                "spicy"
+              ],
+              "imageUrl": "/images/dishes/cantina-mati/chicken-tacos-3-pieces.jpg"
+            },
+            {
+              "id": "19a1de7a-5084-5b23-8202-95514095e250",
+              "name": "Veggie quesadilla",
+              "description": "Peppers, black beans, cheese",
+              "price": 550,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/cantina-mati/veggie-quesadilla.jpg"
+            }
+          ]
+        },
+        {
+          "id": "5c528c77-17e5-5899-aea8-882c5d86309b",
+          "name": "To share",
+          "items": [
+            {
+              "id": "ff2cbb3d-c7db-593a-85d6-9cebba424155",
+              "name": "Loaded nachos",
+              "description": "Cheese sauce, jalapeños, pico de gallo",
+              "price": 600,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/cantina-mati/loaded-nachos.jpg"
+            },
+            {
+              "id": "70952f94-8ea3-5a96-9b7d-260881668a63",
+              "name": "Guacamole with chips",
+              "description": "Made to order",
+              "price": 400,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/cantina-mati/guacamole-with-chips.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8dbd0eb7-e447-5475-8c1f-6a309b0a8516",
+      "ownerId": "b8461e63-02ec-5bad-b7ab-855b83dacadc",
+      "slug": "masala-house",
+      "name": "Masala House",
+      "description": "Butter chicken, biryani and fresh naan from a tandoor oven.",
+      "cuisines": [
+        "indian"
+      ],
+      "address": {
+        "line": "Rr. Tirana 22, Prishtinë",
+        "location": {
+          "lat": 42.6578,
+          "lng": 21.1555
+        }
+      },
+      "priceLevel": 2,
+      "coverColor": "#B8651B",
+      "imageUrl": "/images/restaurants/masala-house.jpg",
+      "deliveryFee": 180,
+      "minOrder": 1000,
+      "prepTimeMinutes": 25,
+      "rating": 4.6,
+      "ratingCount": 377,
+      "openingHours": [
+        {
+          "day": 1,
+          "open": "12:00",
+          "close": "22:30"
+        },
+        {
+          "day": 2,
+          "open": "12:00",
+          "close": "22:30"
+        },
+        {
+          "day": 3,
+          "open": "12:00",
+          "close": "22:30"
+        },
+        {
+          "day": 4,
+          "open": "12:00",
+          "close": "22:30"
+        },
+        {
+          "day": 5,
+          "open": "12:00",
+          "close": "22:30"
+        },
+        {
+          "day": 6,
+          "open": "12:00",
+          "close": "22:30"
+        },
+        {
+          "day": 0,
+          "open": "12:00",
+          "close": "22:30"
+        }
+      ],
+      "menu": [
+        {
+          "id": "1f0a8e3e-9942-51a7-99f6-3e96da5d5821",
+          "name": "Curries",
+          "items": [
+            {
+              "id": "2068a4e4-2c15-5ce6-ba7b-42a0fcc1e688",
+              "name": "Butter chicken",
+              "description": "Tandoori chicken in a creamy tomato sauce, rice",
+              "price": 900,
+              "tags": [
+                "popular"
+              ],
+              "imageUrl": "/images/dishes/masala-house/butter-chicken.jpg"
+            },
+            {
+              "id": "60c3f749-da59-51b0-af4c-ca226cc290e5",
+              "name": "Chicken biryani",
+              "description": "Fragrant rice, spices, raita",
+              "price": 950,
+              "tags": [
+                "spicy"
+              ],
+              "imageUrl": "/images/dishes/masala-house/chicken-biryani.jpg"
+            },
+            {
+              "id": "a229eef7-d480-5fd4-aeef-503aa53ff040",
+              "name": "Palak paneer",
+              "description": "Spinach and fresh cheese, rice",
+              "price": 800,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/masala-house/palak-paneer.jpg"
+            },
+            {
+              "id": "610434eb-9964-562a-a5fa-7d360578f2ed",
+              "name": "Lamb rogan josh",
+              "description": "Kashmiri chilli, slow-cooked lamb, rice",
+              "price": 1100,
+              "tags": [
+                "spicy"
+              ],
+              "imageUrl": "/images/dishes/masala-house/lamb-rogan-josh.jpg"
+            }
+          ]
+        },
+        {
+          "id": "1b69bbcf-f1da-5f46-a8e8-7160d55e4258",
+          "name": "Breads and drinks",
+          "items": [
+            {
+              "id": "a26e0de7-a3c3-5a2d-b6cc-8491e52505ef",
+              "name": "Garlic naan",
+              "description": "From the tandoor",
+              "price": 200,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/masala-house/garlic-naan.jpg"
+            },
+            {
+              "id": "3e1abaaf-27cf-55ff-8d61-66a8d4acc80f",
+              "name": "Mango lassi",
+              "description": "Yoghurt, mango, cardamom",
+              "price": 300,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/masala-house/mango-lassi.jpg"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c5f94fff-3513-5455-8697-926b59768080",
+      "ownerId": "48b405b2-f756-5c43-8d59-9dd25f48bd69",
+      "slug": "oda-e-flise",
+      "name": "Oda e Flisë",
+      "description": "Home cooking from Kosovo villages: flija baked under the saç, pite, tavë and fresh cornbread.",
+      "cuisines": [
+        "albanian",
+        "traditional"
+      ],
+      "address": {
+        "line": "Rr. Eqrem Çabej 11, Prishtinë",
+        "location": {
+          "lat": 42.6483,
+          "lng": 21.1718
+        }
+      },
+      "priceLevel": 2,
+      "coverColor": "#6E4B2A",
+      "imageUrl": "/images/restaurants/oda-e-flise.jpg",
+      "deliveryFee": 150,
+      "minOrder": 800,
+      "prepTimeMinutes": 30,
+      "rating": 4.8,
+      "ratingCount": 905,
+      "openingHours": [
+        {
+          "day": 1,
+          "open": "10:00",
+          "close": "22:00"
+        },
+        {
+          "day": 2,
+          "open": "10:00",
+          "close": "22:00"
+        },
+        {
+          "day": 3,
+          "open": "10:00",
+          "close": "22:00"
+        },
+        {
+          "day": 4,
+          "open": "10:00",
+          "close": "22:00"
+        },
+        {
+          "day": 5,
+          "open": "10:00",
+          "close": "22:00"
+        },
+        {
+          "day": 6,
+          "open": "10:00",
+          "close": "22:00"
+        },
+        {
+          "day": 0,
+          "open": "10:00",
+          "close": "22:00"
+        }
+      ],
+      "menu": [
+        {
+          "id": "bea9e49e-95b9-5e72-8cb6-86c21eb4721d",
+          "name": "Traditional dishes",
+          "items": [
+            {
+              "id": "307bd965-6d5b-5e1e-8690-a77162fe76d6",
+              "name": "Flija",
+              "description": "Layered batter baked for hours under the saç, with kajmak and honey",
+              "price": 600,
+              "tags": [
+                "popular",
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/oda-e-flise/flija.jpg"
+            },
+            {
+              "id": "9451c60f-1666-57d8-b836-0e890590b52a",
+              "name": "Tavë kosi",
+              "description": "Lamb baked with rice and yoghurt",
+              "price": 900,
+              "tags": [
+                "popular"
+              ],
+              "imageUrl": "/images/dishes/oda-e-flise/tave-kosi.jpg"
+            },
+            {
+              "id": "311887b8-b5ac-5400-b47d-37d9973a11c4",
+              "name": "Tavë dheu",
+              "description": "Beef, peppers and cottage cheese in a clay pot",
+              "price": 850,
+              "tags": [],
+              "imageUrl": "/images/dishes/oda-e-flise/tave-dheu.jpg"
+            },
+            {
+              "id": "0507e1a4-559a-5a46-ac8a-1262d894503f",
+              "name": "Pite me spinaq",
+              "description": "Spinach and cheese pie",
+              "price": 450,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/furra-agimi/byrek-me-spinaq.jpg"
+            },
+            {
+              "id": "5f2e1ede-4aaf-5044-9d23-162826bb1fe7",
+              "name": "Fasule",
+              "description": "Baked beans with paprika",
+              "price": 400,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/oda-e-flise/fasule.jpg"
+            },
+            {
+              "id": "ddaccde8-eda8-54a8-975b-4c92243e5b5e",
+              "name": "Mantia, 4 pieces",
+              "description": "Small pies with minced beef",
+              "price": 450,
+              "tags": [],
+              "imageUrl": "/images/dishes/oda-e-flise/mantia-4-pieces.jpg"
+            }
+          ]
+        },
+        {
+          "id": "b858f775-0368-5b58-bcde-8c013bb2ba12",
+          "name": "Extras",
+          "items": [
+            {
+              "id": "477c6437-b6d5-5a51-8d37-8c1c7c249324",
+              "name": "Bukë misri",
+              "description": "Warm cornbread",
+              "price": 100,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/oda-e-flise/buke-misri.jpg"
+            },
+            {
+              "id": "4479f2e9-bf92-5cfe-8bb5-e4fa8bc85fa0",
+              "name": "Kos",
+              "description": "Homemade yoghurt",
+              "price": 100,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/oda-e-flise/kos.jpg"
+            },
+            {
+              "id": "13e0b152-a715-5203-a687-734010f3503d",
+              "name": "Speca me maja",
+              "description": "Roasted peppers with sour cream",
+              "price": 250,
+              "tags": [
+                "vegetarian"
+              ],
+              "imageUrl": "/images/dishes/oda-e-flise/speca-me-maja.jpg"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

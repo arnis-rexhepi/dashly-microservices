@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dashly.dev/events/delivery.picked_up.v1.json",
+  "title": "DeliveryPickedUpV1",
+  "x-kind": "event",
+  "x-producer": "delivery",
+  "x-consumers": ["order", "restaurant", "notification"],
+  "type": "object",
+  "required": ["deliveryId", "orderId", "courierId", "estimatedDeliveryAt"],
+  "properties": {
+    "deliveryId": {
+      "$ref": "../common.json#/$defs/Uuid"
+    },
+    "orderId": {
+      "$ref": "../common.json#/$defs/Uuid"
+    },
+    "courierId": {
+      "$ref": "../common.json#/$defs/Uuid"
+    },
+    "estimatedDeliveryAt": {
+      "$ref": "../common.json#/$defs/Timestamp"
+    }
+  },
+  "description": "The courier collected the food from the restaurant."
+}

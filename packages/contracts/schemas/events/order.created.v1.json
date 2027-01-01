@@ -1,0 +1,96 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dashly.dev/events/order.created.v1.json",
+  "title": "OrderCreatedV1",
+  "x-kind": "event",
+  "x-producer": "order",
+  "x-consumers": ["payment", "notification"],
+  "type": "object",
+  "required": [
+    "orderId",
+    "customerId",
+    "restaurantId",
+    "restaurantName",
+    "items",
+    "subtotal",
+    "deliveryFee",
+    "serviceFee",
+    "discount",
+    "total",
+    "currency",
+    "deliveryAddress",
+    "pickupAddress",
+    "paymentDueAt"
+  ],
+  "properties": {
+    "orderId": {
+      "$ref": "../common.json#/$defs/Uuid"
+    },
+    "customerId": {
+      "$ref": "../common.json#/$defs/Uuid"
+    },
+    "restaurantId": {
+      "$ref": "../common.json#/$defs/Uuid"
+    },
+    "restaurantName": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["menuItemId", "name", "quantity", "unitPrice"],
+        "properties": {
+          "menuItemId": {
+            "$ref": "../common.json#/$defs/Uuid"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "quantity": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50
+          },
+          "unitPrice": {
+            "$ref": "../common.json#/$defs/MinorAmount"
+          },
+          "notes": {
+            "type": "string",
+            "maxLength": 200
+          }
+        }
+      }
+    },
+    "subtotal": {
+      "$ref": "../common.json#/$defs/MinorAmount"
+    },
+    "deliveryFee": {
+      "$ref": "../common.json#/$defs/MinorAmount"
+    },
+    "serviceFee": {
+      "$ref": "../common.json#/$defs/MinorAmount"
+    },
+    "discount": {
+      "$ref": "../common.json#/$defs/MinorAmount"
+    },
+    "total": {
+      "$ref": "../common.json#/$defs/MinorAmount"
+    },
+    "currency": {
+      "$ref": "../common.json#/$defs/Currency"
+    },
+    "deliveryAddress": {
+      "$ref": "../common.json#/$defs/Address"
+    },
+    "pickupAddress": {
+      "$ref": "../common.json#/$defs/Address"
+    },
+    "paymentDueAt": {
+      "$ref": "../common.json#/$defs/Timestamp"
+    }
+  },
+  "description": "A customer placed an order. It now waits for payment."
+}

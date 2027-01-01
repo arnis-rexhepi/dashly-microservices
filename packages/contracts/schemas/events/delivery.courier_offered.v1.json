@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dashly.dev/events/delivery.courier_offered.v1.json",
+  "title": "DeliveryCourierOfferedV1",
+  "x-kind": "event",
+  "x-producer": "delivery",
+  "x-consumers": ["notification"],
+  "type": "object",
+  "required": [
+    "deliveryId",
+    "orderId",
+    "courierId",
+    "restaurantName",
+    "pickup",
+    "dropoff",
+    "distanceMeters",
+    "expiresAt"
+  ],
+  "properties": {
+    "deliveryId": {
+      "$ref": "../common.json#/$defs/Uuid"
+    },
+    "orderId": {
+      "$ref": "../common.json#/$defs/Uuid"
+    },
+    "courierId": {
+      "$ref": "../common.json#/$defs/Uuid"
+    },
+    "restaurantName": {
+      "type": "string"
+    },
+    "pickup": {
+      "$ref": "../common.json#/$defs/Address"
+    },
+    "dropoff": {
+      "$ref": "../common.json#/$defs/Address"
+    },
+    "distanceMeters": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "expiresAt": {
+      "$ref": "../common.json#/$defs/Timestamp"
+    }
+  },
+  "description": "A delivery was offered to one courier, who must answer before it expires."
+}

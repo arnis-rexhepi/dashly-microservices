@@ -1,0 +1,92 @@
+# Accounts, logins and signing keys. Safe to run on several replicas: without
+# JWT_PRIVATE_KEY_PEM they share one generated key, because an advisory lock lets
+# only the first replica create it (signing.LoadActiveKey). Outside local
+# development, set JWT_PRIVATE_KEY_PEM so the private key stays out of the database.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: auth
+  labels:
+    app.kubernetes.io/name: auth
+    app.kubernetes.io/part-of: dashly
+    dashly/tier: service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: auth
+  template:
+    metadata:
+      # Prometheus finds the pods through the Kubernetes API (see prometheus.k8s.yml).
+      annotations:
+        prometheus.io/scrape: 'true'
+        prometheus.io/port: '8081'
+      labels:
+        app.kubernetes.io/name: auth
+        app.kubernetes.io/part-of: dashly
+        dashly/tier: service
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: { type: RuntimeDefault }
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: auth
+          image: dashly/auth
+          imagePullPolicy: IfNotPresent
+          ports:
+            - { name: http, containerPort: 8081 }
+          envFrom:
+            - configMapRef: { name: dashly-config }
+          env:
+            - name: PORT
+              value: '8081'
+            - name: OTEL_SERVICE_NAME
+              value: auth
+            # Only passwords are secrets; the URLs are built from them here.
+            - name: RABBITMQ_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: dashly-secrets, key: RABBITMQ_PASSWORD }
+            - name: RABBITMQ_URL
+              value: amqp://dashly:$(RABBITMQ_PASSWORD)@rabbitmq:5672
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef: { name: dashly-postgres, key: AUTH_DB_PASSWORD }
+            - name: DATABASE_URL
+              value: postgres://auth:$(DB_PASSWORD)@postgres:5432/auth?sslmode=disable
+            - name: JWT_PRIVATE_KEY_PEM
+              valueFrom:
+                secretKeyRef: { name: dashly-secrets, key: JWT_PRIVATE_KEY_PEM }
+          startupProbe:
+            httpGet: { path: /health/live, port: http }
+            periodSeconds: 5
+            failureThreshold: 30
+          readinessProbe:
+            httpGet: { path: /health/ready, port: http }
+            periodSeconds: 10
+            failureThreshold: 3
+          livenessProbe:
+            httpGet: { path: /health/live, port: http }
+            periodSeconds: 20
+            failureThreshold: 3
+          resources:
+            requests: { cpu: 50m, memory: 128Mi }
+            limits: { cpu: 500m, memory: 384Mi }
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: { drop: [ALL] }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: auth
+  labels:
+    app.kubernetes.io/name: auth
+    app.kubernetes.io/part-of: dashly
+    dashly/tier: service
+spec:
+  selector:
+    app.kubernetes.io/name: auth
+  ports:
+    - { name: http, port: 8081, targetPort: http }

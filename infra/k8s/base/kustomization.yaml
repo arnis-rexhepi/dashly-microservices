@@ -1,0 +1,47 @@
+# Everything Dashly needs, environment-neutral. Overlays add images, secrets
+# and how the cluster is reached.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: dashly
+
+resources:
+  - namespace.yaml
+  - network-policy.yaml
+  - infra/postgres.yaml
+  - infra/redis.yaml
+  - infra/rabbitmq.yaml
+  - infra/observability.yaml
+  - infra/prometheus-rbac.yaml
+  - apps/gateway.yaml
+  - apps/auth.yaml
+  - apps/restaurant.yaml
+  - apps/order.yaml
+  - apps/order-hpa.yaml
+  - apps/payment.yaml
+  - apps/delivery.yaml
+  - apps/notification.yaml
+  - apps/web.yaml
+
+# Reuse the exact config files Docker Compose uses, so the two never drift.
+# They live outside this folder, so build with --load-restrictor LoadRestrictionsNone.
+configMapGenerator:
+  # Settings shared by every service. Secrets live in dashly-secrets instead.
+  - name: dashly-config
+    envs: [../../env/services.env]
+    literals: [NODE_ENV=production]
+  - name: postgres-init
+    files: [../../postgres/init.sh]
+  - name: rabbitmq-config
+    files: [../../rabbitmq/rabbitmq.conf]
+  - name: otel-collector-config
+    files: [../../otel-collector/config.yaml]
+  # Kubernetes has its own scrape config (pods found through the API); the alert
+  # rules are the same as in Docker Compose.
+  - name: prometheus-config
+    files: [prometheus.yml=../../prometheus/prometheus.k8s.yml, ../../prometheus/alerts.yml]
+  - name: grafana-datasources
+    files: [../../grafana/provisioning/datasources/datasources.yml]
+  - name: grafana-dashboard-providers
+    files: [../../grafana/provisioning/dashboards/dashboards.yml]
+  - name: grafana-dashboards
+    files: [../../grafana/dashboards/overview.json, ../../grafana/dashboards/messaging.json]

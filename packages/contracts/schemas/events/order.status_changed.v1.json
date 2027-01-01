@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dashly.dev/events/order.status_changed.v1.json",
+  "title": "OrderStatusChangedV1",
+  "x-kind": "event",
+  "x-producer": "order",
+  "x-consumers": ["notification"],
+  "type": "object",
+  "required": ["orderId", "customerId", "restaurantId", "status", "previousStatus", "changedAt"],
+  "properties": {
+    "orderId": {
+      "$ref": "../common.json#/$defs/Uuid"
+    },
+    "customerId": {
+      "$ref": "../common.json#/$defs/Uuid"
+    },
+    "restaurantId": {
+      "$ref": "../common.json#/$defs/Uuid"
+    },
+    "courierId": {
+      "$ref": "../common.json#/$defs/Uuid"
+    },
+    "status": {
+      "$ref": "../common.json#/$defs/OrderStatus"
+    },
+    "previousStatus": {
+      "$ref": "../common.json#/$defs/OrderStatus"
+    },
+    "changedAt": {
+      "$ref": "../common.json#/$defs/Timestamp"
+    },
+    "estimatedDeliveryAt": {
+      "$ref": "../common.json#/$defs/Timestamp"
+    },
+    "cancellationReason": {
+      "$ref": "../common.json#/$defs/CancellationReason"
+    }
+  },
+  "description": "The order moved to a new status. Drives the live tracking screens."
+}

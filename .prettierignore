@@ -1,0 +1,17 @@
+pnpm-lock.yaml
+**/dist
+**/.next
+**/coverage
+services/delivery
+services/auth
+services/order
+packages/go-kit
+infra/grafana/dashboards
+# Written by the owner, not by tools.
+CLAUDE.md
+# Generated files: regenerate them instead of formatting by hand.
+asyncapi.yaml
+apps/web/next-env.d.ts
+**/drizzle/meta
+seed/*.json
+services/restaurant/seed

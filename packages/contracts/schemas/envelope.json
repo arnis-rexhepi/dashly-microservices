@@ -1,0 +1,27 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dashly.dev/envelope.json",
+  "title": "EventEnvelope",
+  "description": "Every message on the bus is wrapped in this envelope. The routing key is `<type>.v<version>`.",
+  "type": "object",
+  "required": ["id", "type", "version", "source", "occurredAt", "data"],
+  "properties": {
+    "id": {
+      "$ref": "common.json#/$defs/Uuid",
+      "description": "Unique message id. Consumers use it to ignore duplicates."
+    },
+    "type": {
+      "type": "string",
+      "pattern": "^[a-z]+(\\.[a-z_]+)+$",
+      "description": "Message name, for example `order.created`."
+    },
+    "version": { "type": "integer", "minimum": 1 },
+    "source": { "type": "string", "description": "Name of the service that produced the message." },
+    "occurredAt": { "$ref": "common.json#/$defs/Timestamp" },
+    "correlationId": {
+      "type": "string",
+      "description": "Ties related messages together, usually the order id."
+    },
+    "data": { "type": "object" }
+  }
+}

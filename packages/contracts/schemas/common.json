@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.dashly.dev/common.json",
+  "title": "Common",
+  "description": "Small building blocks reused by every event schema.",
+  "$defs": {
+    "Uuid": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "Timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "Currency": {
+      "type": "string",
+      "pattern": "^[A-Z]{3}$",
+      "description": "ISO 4217 currency code."
+    },
+    "MinorAmount": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Money in the currency's smallest unit (for EUR that is cents)."
+    },
+    "GeoPoint": {
+      "type": "object",
+      "required": ["lat", "lng"],
+      "properties": {
+        "lat": { "type": "number", "minimum": -90, "maximum": 90 },
+        "lng": { "type": "number", "minimum": -180, "maximum": 180 }
+      }
+    },
+    "Address": {
+      "type": "object",
+      "required": ["line", "location"],
+      "properties": {
+        "line": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "location": { "$ref": "#/$defs/GeoPoint" },
+        "notes": { "type": "string", "maxLength": 300 }
+      }
+    },
+    "UserRole": {
+      "type": "string",
+      "enum": ["customer", "restaurant", "courier", "admin"]
+    },
+    "OrderStatus": {
+      "type": "string",
+      "enum": [
+        "pending_payment",
+        "paid",
+        "preparing",
+        "ready_for_pickup",
+        "picked_up",
+        "delivered",
+        "cancelled"
+      ]
+    },
+    "CancellationReason": {
+      "type": "string",
+      "enum": [
+        "payment_timeout",
+        "customer_cancelled",
+        "restaurant_rejected",
+        "restaurant_timeout",
+        "no_courier_found"
+      ]
+    }
+  }
+}
