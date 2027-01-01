@@ -89,7 +89,8 @@ shown live without a server. It needs nothing installed on your computer.
    the platform is up.
 2. Share the address of port 3000. The script makes ports 3000 (web app) and 8080 (gateway) public;
    if it could not, right-click them in the **Ports** tab and choose **Port Visibility → Public**.
-   Grafana and the other tools stay private to you.
+   Grafana and the other tools stay private to you. Visitors first see GitHub's one-time warning
+   about opening someone's Codespace, and click **Continue**.
 3. Stop the Codespace after the demo; the link stops working with it. A Codespace also stops by
    itself after 30 minutes without activity in its editor.
 
