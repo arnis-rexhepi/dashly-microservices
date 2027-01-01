@@ -1,0 +1,21 @@
+// A GitHub Codespace that runs the whole platform with Docker Compose, for live
+// demos without a server. The README explains how to start one and share it.
+{
+  "name": "Dashly",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:4": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  // Building the eight service images on two cores takes too long for a demo.
+  "hostRequirements": { "cpus": 4, "memory": "8gb" },
+  "forwardPorts": [3000, 8080, 3001],
+  "portsAttributes": {
+    "3000": { "label": "Dashly", "onAutoForward": "notify" },
+    "8080": { "label": "Gateway (API and live updates)", "onAutoForward": "silent" },
+    "3001": { "label": "Grafana", "onAutoForward": "silent" }
+  },
+  "otherPortsAttributes": { "onAutoForward": "silent" },
+  // Runs on every start, so a stopped Codespace comes back with the platform up.
+  "postStartCommand": "bash .devcontainer/start.sh"
+}

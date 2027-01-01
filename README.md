@@ -8,7 +8,8 @@ The point of the project is the system design behind that flow: services that ow
 a saga that keeps them consistent without a shared database, messages that are never lost or
 handled twice, and tracing that follows one order through every service.
 
-**Live demo:** not deployed yet. The whole platform runs locally with one command (see below).
+**Live demo:** the whole platform runs locally with one command, or in a GitHub Codespace
+with a public link for a live demo (see [Live demo in a Codespace](#live-demo-in-a-codespace)).
 
 | Browse restaurants                                   | Live order tracking                                |
 | ---------------------------------------------------- | -------------------------------------------------- |
@@ -77,6 +78,24 @@ make k8s-up      # the same platform on a local Kubernetes cluster (kind), web o
 
 Payments use a built-in fake card provider unless Stripe test keys are set in `.env`
 (`STRIPE_SECRET_KEY`, `STRIPE_PUBLISHABLE_KEY`, `STRIPE_WEBHOOK_SECRET`); live keys are refused.
+
+### Live demo in a Codespace
+
+A GitHub Codespace runs the same Docker Compose setup in GitHub's cloud, so the platform can be
+shown live without a server. It needs nothing installed on your computer.
+
+1. On the repository page, open **Code → Codespaces → Create codespace on main**. The first start
+   builds every image and takes several minutes; `.devcontainer/start.sh` prints the address when
+   the platform is up.
+2. Share the address of port 3000. The script makes ports 3000 (web app) and 8080 (gateway) public;
+   if it could not, right-click them in the **Ports** tab and choose **Port Visibility → Public**.
+   Grafana and the other tools stay private to you.
+3. Stop the Codespace after the demo; the link stops working with it. A Codespace also stops by
+   itself after 30 minutes without activity in its editor.
+
+A Codespace has no API keys, so payments use the built-in test provider and emails land in
+Mailpit. It uses a 4-core machine, so the free monthly Codespaces allowance covers about 30
+hours; delete the Codespace when you no longer need it, because a stopped one still uses storage.
 
 ## Architecture
 
@@ -285,6 +304,7 @@ packages/go-kit        shared Go code: HTTP, auth, messaging, outbox, telemetry
 packages/node-kit      the same for the Node services
 infra/                 Postgres, RabbitMQ, OpenTelemetry, Prometheus, Grafana and Kubernetes config
 infra/env              settings shared by Docker Compose and Kubernetes
+.devcontainer/         the GitHub Codespace for live demos
 seed/                  demo data for Prishtina
 tests/e2e              end-to-end and chaos tests through the public API
 docs/architecture.md   the contract every service follows
