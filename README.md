@@ -11,6 +11,11 @@ handled twice, and tracing that follows one order through every service.
 **Live demo:** the whole platform runs locally with one command, or in a GitHub Codespace
 with a public link for a live demo (see [Live demo in a Codespace](#live-demo-in-a-codespace)).
 
+**Demo video (66 seconds):** a customer orders and pays, the kitchen accepts it, a courier takes it
+across Prishtina on the live map, and the operations view shows every event as it happens.
+
+https://github.com/user-attachments/assets/d538ce1b-8fc8-4c27-bfe2-e92aabfed0e8
+
 | Browse restaurants                                   | Live order tracking                                |
 | ---------------------------------------------------- | -------------------------------------------------- |
 | ![Restaurant list](docs/screenshots/home.jpg)        | ![Order tracking](docs/screenshots/tracking.jpg)   |
