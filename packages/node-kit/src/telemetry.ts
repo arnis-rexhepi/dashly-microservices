@@ -15,6 +15,11 @@ export function startTelemetry(service: string): { shutdown: () => Promise<void>
       'service.name': service,
       'service.version': process.env.SERVICE_VERSION ?? 'dev',
     },
+    // Only traces go to the collector. Prometheus reads metrics from each service's
+    // /metrics page, and logs are JSON on stdout, so the SDK's default OTLP metric
+    // and log exporters would only send data the collector has no pipeline for.
+    metricReaders: [],
+    logRecordProcessors: [],
     instrumentations: [
       getNodeAutoInstrumentations({
         // Messaging spans are created by our own RabbitMQ client, which keeps the
